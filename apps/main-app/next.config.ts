@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const scribadooOrigin = "http://localhost:3001";
+const scribadooOrigin = process.env.SCRIBADOO_ORIGIN ?? "http://localhost:3001";
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@repo/ui", "@repo/local-db"],

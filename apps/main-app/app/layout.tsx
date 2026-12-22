@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Plus_Jakarta_Sans } from "next/font/google";
-import { ThemeProvider } from "@repo/ui";
 import { UserProvider } from "@repo/local-db";
 import "./globals.css";
 
@@ -14,13 +13,13 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://scribadoo.vinodjangid.site"),
   title: {
-    default: "Scribadoo — Tuition Attendance & Fee Management",
+    default: "Scribadoo - Tuition Attendance & Fee Management",
     template: "%s | Scribadoo",
   },
   description:
@@ -43,7 +42,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://scribadoo.vinodjangid.site",
     siteName: "Scribadoo",
     title: "Scribadoo — Attendance & Fee Management for Tuition Teachers",
     description:
@@ -88,18 +86,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${plusJakarta.variable} ${geistSans.variable}`}
     >
-      <body className="min-h-screen flex flex-col font-sans bg-[#FBFBF9] dark:bg-[#121212] text-[#18181B] dark:text-[#EDEDED] antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <UserProvider>{children}</UserProvider>
-        </ThemeProvider>
+      <body className="min-h-screen flex flex-col font-sans bg-[#F3F5F9] text-[#111315] antialiased">
+        <UserProvider>{children}</UserProvider>
       </body>
     </html>
   );

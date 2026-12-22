@@ -2,28 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useUser } from "@repo/local-db";
-import { ThemeToggle, SiteFooter } from "@repo/ui";
+import { SiteFooter } from "@repo/ui";
 import { SmoothScrollProvider } from "@/components/landing/smooth-scroll-provider";
 import { LandingMotionSections } from "@/components/landing/landing-motion-sections";
 
+const NAV_LINKS = [
+  { href: "#start", label: "Start Here", active: true },
+  { href: "#benefits", label: "Benefits", active: false },
+  { href: "#workflow", label: "Process", active: false },
+  { href: "#compare", label: "Compare", active: false },
+  { href: "#faqs", label: "FAQs", active: false },
+];
+
 export default function HomePage() {
-  const { user, profile, isLoading } = useUser();
-
-  const teacherName = user
-    ? profile?.fullName || user.email?.split("@")[0] || "Teacher"
-    : null;
-
-  const initials = teacherName
-    ? teacherName
-        .split(" ")
-        .map((w) => w[0])
-        .filter(Boolean)
-        .join("")
-        .toUpperCase()
-        .slice(0, 2)
-    : "TT";
-
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -45,92 +36,71 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className="min-h-screen flex flex-col bg-[#FBFBF9] dark:bg-[#121212] text-[#18181B] dark:text-[#EDEDED] selection:bg-black/10 dark:selection:bg-white/10 transition-colors duration-150">
-        {/* Navigation */}
-        <header className="w-full sticky top-0 z-40 bg-[#FBFBF9] dark:bg-[#121212] border-b border-black/[0.06] dark:border-white/[0.08]">
-          <div className="w-full px-6 sm:px-10 lg:px-14 xl:px-16 py-3.5 flex items-center justify-between">
+      <div className="min-h-screen flex flex-col bg-[#F3F5F9] text-[#111315] selection:bg-[#4C6FFF]/15">
+        {/* Floating Centered Pill Navbar */}
+        <header className="sticky top-0 z-40 w-full pt-4 pb-2 px-4 sm:px-6 pointer-events-none">
+          <div className="pointer-events-auto max-w-4xl mx-auto h-14 px-3 sm:px-4 rounded-full bg-white/95 backdrop-blur-md border border-[#E5E9F0] shadow-[0_8px_28px_rgba(15,23,42,0.05)] flex items-center justify-between gap-3">
+            {/* Brand */}
             <Link
               href="/"
-              className="flex items-center hover:opacity-85 transition-opacity py-0.5"
+              className="flex items-center gap-2 shrink-0 pl-0.5 hover:opacity-85 transition-opacity"
             >
-              <Image
-                src="/dark-logo.webp"
-                alt="Scribadoo"
-                width={130}
-                height={28}
-                priority
-                style={{ width: "auto" }}
-                className="block dark:hidden h-7 w-auto object-contain"
-              />
-              <Image
-                src="/light-logo.webp"
-                alt="Scribadoo"
-                width={130}
-                height={28}
-                priority
-                style={{ width: "auto" }}
-                className="hidden dark:block h-7 w-auto object-contain"
-              />
+              <span className="w-8 h-8 rounded-full bg-[#8CE0DF] border border-[#5CCED6]/40 flex items-center justify-center shrink-0">
+                <Image
+                  src="/dark-app-icon.webp"
+                  alt="Scribadoo"
+                  width={18}
+                  height={18}
+                  priority
+                  className="h-[18px] w-[18px] object-contain"
+                />
+              </span>
+              <span className="font-heading text-sm font-medium tracking-tight text-[#111315]">
+                Scribadoo
+              </span>
             </Link>
 
-            {/* Auth actions and theme toggle */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <ThemeToggle />
+            {/* Center links */}
+            <nav
+              aria-label="Primary"
+              className="hidden md:flex items-center gap-5 lg:gap-6"
+            >
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`relative text-sm transition-colors py-1 ${
+                    item.active
+                      ? "text-[#111315] font-medium"
+                      : "text-[#64748B] hover:text-[#111315] font-medium"
+                  }`}
+                >
+                  {item.label}
+                  {item.active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#111315]"
+                    />
+                  )}
+                </a>
+              ))}
+            </nav>
 
-              {!isLoading && user ? (
-                <>
-                  <a
-                    href="/dashboard"
-                    className="w-9 h-9 sm:w-auto p-0 sm:pl-1 sm:pr-3 rounded-xl bg-[#F4F4F0] dark:bg-[#1C1C1C] hover:bg-[#EDEDEA] dark:hover:bg-[#262626] border border-black/[0.08] dark:border-white/[0.12] flex items-center justify-center sm:justify-start gap-2 shrink-0 transition-colors cursor-pointer"
-                    title={`Dashboard (${teacherName})`}
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-[#18181B] dark:bg-[#EDEDED] text-[#FBFBF9] dark:text-[#121212] flex items-center justify-center text-xs font-bold shrink-0">
-                      {initials}
-                    </div>
-                    <span className="hidden sm:inline text-sm font-semibold text-[#18181B] dark:text-[#EDEDED] sm:max-w-[160px] truncate">
-                      {teacherName}
-                    </span>
-                  </a>
-
-                  <a
-                    href="/dashboard"
-                    className="hidden sm:flex h-9 items-center bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-[#FAFAFA] text-[#FBFBF9] dark:text-[#121212] text-sm font-semibold px-3.5 sm:px-4 rounded-xl transition-colors"
-                  >
-                    <span className="roll">
-                      <span>Dashboard</span>
-                      <span aria-hidden="true">Dashboard</span>
-                    </span>
-                  </a>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="h-9 flex items-center text-sm text-[#52525B] dark:text-[#A3A3A3] hover:text-[#18181B] dark:hover:text-[#EDEDED] font-medium px-2.5 sm:px-3 rounded-xl hover:bg-[#F4F4F0] dark:hover:bg-[#262626] transition-colors"
-                  >
-                    <span className="roll">
-                      <span>Sign in</span>
-                      <span aria-hidden="true">Sign in</span>
-                    </span>
-                  </Link>
-                  <Link
-                    href="/login"
-                    className="h-9 flex items-center bg-[#18181B] dark:bg-[#EDEDED] hover:bg-[#27272A] dark:hover:bg-[#FAFAFA] text-[#FBFBF9] dark:text-[#121212] text-sm font-semibold px-3.5 sm:px-4 rounded-xl transition-colors"
-                  >
-                    <span className="roll">
-                      <span>Get started free</span>
-                      <span aria-hidden="true">Get started free</span>
-                    </span>
-                  </Link>
-                </>
-              )}
+            {/* Right CTA — opens dashboard directly */}
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href="/dashboard"
+                className="h-9 inline-flex items-center px-4 rounded-full bg-[#4C6FFF] bg-gradient-to-r from-[#5B77FF] to-[#3552F2] hover:from-[#3F5DF5] hover:to-[#2843D6] text-white text-[13px] font-medium transition-colors shadow-xs shadow-[#4C6FFF]/25"
+              >
+                Open Dashboard
+              </a>
             </div>
           </div>
         </header>
 
-        {/* Hero and feature sections */}
-        <main className="flex-1 w-full px-6 sm:px-10 lg:px-14 xl:px-16 py-6 sm:py-10">
-          <LandingMotionSections isAuthenticated={Boolean(user)} />
+        {/* Main Landing Content */}
+        <main className="flex-1 w-full">
+          <LandingMotionSections />
         </main>
 
         {/* Footer */}
@@ -139,3 +109,4 @@ export default function HomePage() {
     </SmoothScrollProvider>
   );
 }
+

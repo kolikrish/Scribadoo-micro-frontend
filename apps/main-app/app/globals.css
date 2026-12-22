@@ -1,48 +1,23 @@
 @import "tailwindcss";
 @source "../../../packages/ui/src";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  /* Light Mode (Softened Canvas) */
-  --page-bg: #FBFBF9;
+  /* Light Theme Only — Matching Scribadoo Dashboard & design.jpg */
+  --page-bg: #F3F5F9;
   --surface-bg: #FFFFFF;
-  --surface-subtle: #F4F4F0;
-  --surface-active: #EAEAE6;
+  --surface-subtle: #F1F4F8;
+  --surface-active: #E5E9F0;
 
-  /* Refined Hairline Borders */
-  --border-subtle: rgba(0, 0, 0, 0.07);
-  --border-focus: #18181B;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-focus: #111315;
 
-  /* Obsidian Slate Typography & Accents */
-  --text-primary: #18181B;
-  --text-muted: #71717A;
-  --text-subtle: #A1A1AA;
+  --text-primary: #111315;
+  --text-muted: #64748B;
+  --text-subtle: #94A3B8;
 
-  --primary: #18181B;
-  --primary-hover: #27272A;
-  --primary-text: #FAFAFA;
-}
-
-.dark,
-[data-theme="dark"],
-:root[class~="dark"],
-html.dark {
-  --page-bg: #121212;
-  --surface-bg: #1C1C1C;
-  --surface-subtle: #262626;
-  --surface-active: #323232;
-
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-focus: #EDEDED;
-
-  --text-primary: #EDEDED;
-  --text-muted: #A1A1AA;
-  --text-subtle: #71717A;
-
-  --primary: #EDEDED;
-  --primary-hover: #FFFFFF;
-  --primary-text: #121212;
+  --primary: #111315;
+  --primary-hover: #24292F;
+  --primary-text: #FFFFFF;
 }
 
 @theme inline {
@@ -64,25 +39,16 @@ html.dark {
 }
 
 html {
-  scroll-behavior: initial;
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--page-bg);
-  color: var(--text-primary);
+  background-color: #F3F5F9;
+  color: #111315;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
   letter-spacing: -0.011em;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-html.dark body {
-  background-color: #121212;
-  color: #EDEDED;
-}
-html:not(.dark) body {
-  background-color: #FBFBF9;
-  color: #18181B;
 }
 
 h1, h2, h3, h4, .font-heading {
@@ -90,50 +56,29 @@ h1, h2, h3, h4, .font-heading {
   letter-spacing: -0.025em;
 }
 
+h1, h2, h3, h4 {
+  font-weight: 300;
+}
+
+/* Signature gradients matching design.jpg & dashboard UI */
+.cobalt-gradient-card {
+  background: linear-gradient(155deg, #748DFF 0%, #4C6FFF 52%, #3552F2 100%);
+}
+
+.aqua-gradient-card {
+  background: linear-gradient(150deg, #A2EAE7 0%, #7BD9DC 55%, #58C8CE 100%);
+}
+
+.assistant-glow-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 34%, #DCE4FF 68%, #5D79FF 100%);
+}
+
 :focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
 }
 
-/* Letter Roll (nav & secondary links) */
-.roll {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  overflow: hidden;
-  line-height: 1.25;
-}
-.roll > span {
-  display: block;
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-.roll > span + span {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-}
-@media (hover: hover) {
-  a:hover .roll > span,
-  button:hover .roll > span {
-    transform: translateY(-100%);
-  }
-}
-a:focus-visible .roll > span,
-button:focus-visible .roll > span {
-  transform: translateY(-100%);
-}
-@media (prefers-reduced-motion: reduce) {
-  .roll > span {
-    transition: none;
-    transform: none !important;
-  }
-  .roll > span + span {
-    display: none;
-  }
-}
-
-/* Pointer-entry circular fill button */
+/* Subtle pointer-entry fill button */
 .btn-fill {
   position: relative;
   isolation: isolate;
@@ -142,7 +87,7 @@ button:focus-visible .roll > span {
 .btn-fill__ink {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   clip-path: circle(0% at 50% 50%);
   pointer-events: none;
 }

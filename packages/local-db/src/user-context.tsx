@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 export interface UserProfile {
   id: string;
@@ -26,108 +19,45 @@ export interface LocalSession {
 }
 
 interface UserContextType {
-  user: LocalUser | null;
-  profile: UserProfile | null;
+  user: LocalUser;
+  profile: UserProfile;
   isLoading: boolean;
-  signOut: () => Promise<void>;
-  refreshProfile: () => Promise<void>;
 }
 
 export const SESSION_KEY = "scribadoo_session";
 export const FIXED_USER_ID = "scribadoo-local-user";
-const SESSION_EVENT = "scribadoo-session-change";
+
+const DEFAULT_SESSION: LocalSession = {
+  user: { id: FIXED_USER_ID, email: "teacher@scribadoo.local" },
+  profile: {
+    id: FIXED_USER_ID,
+    fullName: "Teacher",
+    email: "teacher@scribadoo.local",
+  },
+};
 
 const UserContext = createContext<UserContextType | null>(null);
 
-export function getLocalSession(): LocalSession | null {
-  if (typeof window === "undefined") return null;
+export function getLocalSession(): LocalSession {
+  if (typeof window === "undefined") return DEFAULT_SESSION;
   try {
     const raw = localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
+    if (!raw) return DEFAULT_SESSION;
     const parsed = JSON.parse(raw) as LocalSession;
-    if (!parsed?.user?.id) return null;
+    if (!parsed?.user?.id) return DEFAULT_SESSION;
     return parsed;
   } catch {
-    return null;
+    return DEFAULT_SESSION;
   }
-}
-
-export function createLocalSession(
-  email = "teacher@scribadoo.local",
-  fullName?: string
-): LocalSession {
-  const cleanEmail = email.trim() || "teacher@scribadoo.local";
-  const derivedName =
-    fullName?.trim() ||
-    cleanEmail.split("@")[0]?.replace(/[._-]+/g, " ") ||
-    "Teacher";
-  const displayName =
-    derivedName.charAt(0).toUpperCase() + derivedName.slice(1);
-
-  const session: LocalSession = {
-    user: { id: FIXED_USER_ID, email: cleanEmail },
-    profile: { id: FIXED_USER_ID, fullName: displayName, email: cleanEmail },
-  };
-
-  if (typeof window !== "undefined") {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    window.dispatchEvent(new Event(SESSION_EVENT));
-  }
-
-  return session;
-}
-
-export function clearLocalSession() {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(SESSION_KEY);
-  window.dispatchEvent(new Event(SESSION_EVENT));
 }
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<LocalSession | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const readSession = useCallback(() => {
-    setSession(getLocalSession());
-    setIsLoading(false);
-  }, []);
-
-  useEffect(() => {
-    readSession();
-
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === SESSION_KEY) {
-        readSession();
-      }
-    };
-
-    window.addEventListener("storage", handleStorage);
-    window.addEventListener(SESSION_EVENT, readSession);
-
-    return () => {
-      window.removeEventListener("storage", handleStorage);
-      window.removeEventListener(SESSION_EVENT, readSession);
-    };
-  }, [readSession]);
-
-  const refreshProfile = useCallback(async () => {
-    readSession();
-  }, [readSession]);
-
-  const signOut = useCallback(async () => {
-    clearLocalSession();
-    setSession(null);
-    window.location.assign("/login");
-  }, []);
-
   return (
     <UserContext.Provider
       value={{
-        user: session?.user ?? null,
-        profile: session?.profile ?? null,
-        isLoading,
-        signOut,
-        refreshProfile,
+        user: DEFAULT_SESSION.user,
+        profile: DEFAULT_SESSION.profile,
+        isLoading: false,
       }}
     >
       {children}

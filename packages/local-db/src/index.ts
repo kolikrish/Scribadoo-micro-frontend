@@ -2,8 +2,6 @@ export {
   UserProvider,
   useUser,
   getLocalSession,
-  createLocalSession,
-  clearLocalSession,
   SESSION_KEY,
   FIXED_USER_ID,
 } from "./user-context";

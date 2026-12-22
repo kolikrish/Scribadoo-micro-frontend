@@ -1,57 +1,57 @@
 export function SiteFooter() {
   return (
-    <footer className="w-full bg-[#F4F4F0] dark:bg-[#1C1C1C] mt-16 py-10 px-6 sm:px-10 lg:px-14 xl:px-16 border-t border-black/[0.06] dark:border-white/[0.08] text-sm text-[#52525B] dark:text-[#A3A3A3]">
-      <div className="w-full flex flex-col gap-6">
+    <footer className="w-full bg-white mt-14 py-10 px-6 sm:px-10 lg:px-14 border-t border-[#E5E9F0] text-sm text-[#64748B]">
+      <div className="max-w-6xl mx-auto w-full flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <a href="/" className="flex items-center hover:opacity-85 transition-opacity">
-              <img
-                src="/dark-logo.webp"
-                alt="Scribadoo"
-                width={105}
-                height={22}
-                className="block dark:hidden h-5 w-auto object-contain opacity-85"
-              />
-              <img
-                src="/light-logo.webp"
-                alt="Scribadoo"
-                width={105}
-                height={22}
-                className="hidden dark:block h-5 w-auto object-contain opacity-85"
-              />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+            <a href="/" className="flex items-center gap-2 hover:opacity-85 transition-opacity">
+              <span className="w-7 h-7 rounded-full bg-[#8CE0DF] border border-[#5CCED6]/40 flex items-center justify-center shrink-0">
+                <img
+                  src="/dark-app-icon.webp"
+                  alt="Scribadoo"
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 object-contain"
+                />
+              </span>
+              <span className="font-heading text-sm font-medium text-[#111315]">
+                Scribadoo
+              </span>
             </a>
-            <span className="text-sm">Attendance and fee management for tuition teachers.</span>
+            <span className="text-xs sm:text-sm text-[#64748B]">
+              Attendance and fee management for tuition teachers.
+            </span>
           </div>
 
-          <nav aria-label="Legal" className="flex items-center gap-5 text-sm">
+          <nav aria-label="Legal" className="flex items-center gap-5 text-xs sm:text-sm">
             <a
               href="/privacy"
-              className="hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors"
+              className="hover:text-[#111315] transition-colors"
             >
               Privacy Policy
             </a>
             <a
               href="/terms"
-              className="hover:text-[#18181B] dark:hover:text-[#EDEDED] transition-colors"
+              className="hover:text-[#111315] transition-colors"
             >
               Terms of Service
             </a>
           </nav>
         </div>
 
-        <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+        <div className="pt-5 border-t border-[#F1F4F8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
           <span>
             Built &amp; designed by{" "}
             <a
-              href="https://vinodjangid.site"
+              href="https://iamkrishh.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4 text-[#18181B] dark:text-[#EDEDED] hover:opacity-75 transition-opacity font-medium"
+              className="underline underline-offset-4 text-[#111315] hover:text-[#3552F2] transition-colors font-medium"
             >
-              Vinod Jangid
+              Krishh
             </a>
           </span>
-          <span>&copy; 2026 Scribadoo</span>
+          <span className="text-[#94A3B8]">&copy; 2026 Scribadoo</span>
         </div>
       </div>
     </footer>

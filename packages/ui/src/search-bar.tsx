@@ -27,7 +27,7 @@ export function SearchBar({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoFocus={autoFocus}
-        className="w-full h-9 pl-9 pr-8 bg-surface text-xs text-ink placeholder-faint rounded-full outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-[#157046] dark:focus:border-[#28A76B] transition-colors"
+        className="w-full h-9 pl-9 pr-8 bg-surface text-xs text-ink placeholder-faint rounded-full outline-none border border-black/[0.08] focus:border-[#111315] transition-colors"
       />
       {value && (
         <button

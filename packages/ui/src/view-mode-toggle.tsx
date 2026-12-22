@@ -16,7 +16,7 @@ export function ViewModeToggle({
 }: ViewModeToggleProps) {
   return (
     <div
-      className={`inline-flex items-center p-1 rounded-full bg-surface border border-black/[0.08] dark:border-white/[0.1] h-9 shrink-0 ${className}`}
+      className={`inline-flex items-center p-1 rounded-full bg-surface border border-black/[0.08] h-9 shrink-0 ${className}`}
     >
       <button
         type="button"

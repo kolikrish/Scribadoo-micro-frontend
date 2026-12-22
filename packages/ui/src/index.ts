@@ -1,5 +1,3 @@
-export { ThemeProvider } from "./theme-provider";
-export { ThemeToggle } from "./theme-toggle";
 export { SiteFooter } from "./site-footer";
 export { LoadingSpinner, PageLoadingFallback } from "./loading-spinner";
 export { StatusBadge } from "./status-badge";

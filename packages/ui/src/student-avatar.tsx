@@ -32,7 +32,7 @@ export function StudentAvatar({
 
   return (
     <div
-      className={`${sizeClasses} bg-[#E7F5ED] dark:bg-[#173626] text-[#146C43] dark:text-[#63D699] font-bold flex items-center justify-center shrink-0 border border-[#157046]/15 dark:border-[#28A76B]/25 ${className}`}
+      className={`${sizeClasses} bg-[#E8EEFF] text-[#3552F2] font-semibold flex items-center justify-center shrink-0 border border-[#4C6FFF]/15 ${className}`}
     >
       {getInitials(name)}
     </div>

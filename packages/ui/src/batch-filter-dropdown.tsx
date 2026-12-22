@@ -30,7 +30,7 @@ export function BatchFilterDropdown({
         value={selectedBatchId}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Filter by Batch"
-        className="h-9 w-full max-w-full pl-9 pr-8 bg-surface border border-black/[0.08] dark:border-white/[0.1] rounded-full text-xs font-medium text-ink appearance-none cursor-pointer outline-none focus:border-[#157046] dark:focus:border-[#28A76B] transition-colors truncate"
+        className="h-9 w-full max-w-full pl-9 pr-8 bg-surface border border-black/[0.08] rounded-full text-xs font-medium text-ink appearance-none cursor-pointer outline-none focus:border-[#111315] transition-colors truncate"
       >
         <option value="all">{allLabel}</option>
         {batches.map((b) => (

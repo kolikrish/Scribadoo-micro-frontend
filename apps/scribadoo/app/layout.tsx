@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Plus_Jakarta_Sans } from "next/font/google";
-import { ThemeProvider } from "@repo/ui";
 import { UserProvider } from "@repo/local-db";
 import { DashboardProvider } from "@/context/dashboard-context";
 import "./globals.css";
@@ -20,11 +19,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Workspace — Scribadoo",
+    default: "Workspace - Scribadoo",
     template: "%s | Scribadoo",
   },
   description:
-    "Manage tuition batches, daily attendance, student records, and monthly fee ledgers.",
+    "Manage tuition batches, daily attendance, student records and monthly fee ledgers.",
   icons: {
     icon: "/dark-app-icon.webp",
     apple: "/dark-app-icon.webp",
@@ -39,21 +38,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${plusJakarta.variable} ${geistSans.variable}`}
     >
-      <body className="min-h-screen flex flex-col font-sans bg-page text-ink antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <UserProvider>
-            <DashboardProvider>{children}</DashboardProvider>
-          </UserProvider>
-        </ThemeProvider>
+      <body className="min-h-screen flex flex-col font-sans bg-[#F3F5F9] text-[#111315] antialiased">
+        <UserProvider>
+          <DashboardProvider>{children}</DashboardProvider>
+        </UserProvider>
       </body>
     </html>
   );
 }
+

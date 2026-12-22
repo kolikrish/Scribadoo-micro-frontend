@@ -6,7 +6,6 @@ import {
   getBatchAttendance,
   getTeacherBatches,
   useDataVersion,
-  useUser,
   type BatchAttendanceEntry,
   type BatchItem,
 } from "@repo/local-db";
@@ -27,7 +26,6 @@ function AttendanceContent() {
   const batchParam = searchParams.get("batchId") || "";
   const dateParam = searchParams.get("date") || getTodayString();
 
-  const { user, isLoading: authLoading } = useUser();
   const dataVersion = useDataVersion();
 
   const [batches, setBatches] = useState<BatchItem[]>([]);
@@ -37,13 +35,6 @@ function AttendanceContent() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      window.location.assign("/login");
-    }
-  }, [authLoading, user]);
-
-  useEffect(() => {
-    if (authLoading || !user) return;
     let cancelled = false;
 
     async function load() {
@@ -74,11 +65,7 @@ function AttendanceContent() {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, user, batchParam, dateParam, dataVersion]);
-
-  if (authLoading || !user) {
-    return <PageLoadingFallback />;
-  }
+  }, [batchParam, dateParam, dataVersion]);
 
   return (
     <DashboardShell>

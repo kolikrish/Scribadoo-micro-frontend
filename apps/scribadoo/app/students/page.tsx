@@ -1,8 +1,7 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useUser } from "@repo/local-db";
 import { LoadingSpinner, PageLoadingFallback } from "@repo/ui";
 import { useDashboard } from "@/context/dashboard-context";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
@@ -11,19 +10,7 @@ import { StudentsView } from "@/components/students/students-view";
 function StudentsContent() {
   const searchParams = useSearchParams();
   const initialBatchId = searchParams.get("batchId") || undefined;
-
-  const { user, isLoading: authLoading } = useUser();
   const { students, batches, isLoaded } = useDashboard();
-
-  useEffect(() => {
-    if (!authLoading && !user) {
-      window.location.assign("/login");
-    }
-  }, [authLoading, user]);
-
-  if (authLoading || !user) {
-    return <PageLoadingFallback />;
-  }
 
   return (
     <DashboardShell>

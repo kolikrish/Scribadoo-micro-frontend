@@ -6,7 +6,6 @@ import {
   getMonthlyFees,
   getTeacherBatches,
   useDataVersion,
-  useUser,
   type BatchItem,
   type MonthlyFeeSummary,
   type StudentFeeEntry,
@@ -26,7 +25,6 @@ function FeesContent() {
   const searchParams = useSearchParams();
   const selectedMonth = searchParams.get("month") || getCurrentMonthString();
 
-  const { user, isLoading: authLoading } = useUser();
   const dataVersion = useDataVersion();
 
   const [entries, setEntries] = useState<StudentFeeEntry[]>([]);
@@ -44,13 +42,6 @@ function FeesContent() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      window.location.assign("/login");
-    }
-  }, [authLoading, user]);
-
-  useEffect(() => {
-    if (authLoading || !user) return;
     let cancelled = false;
 
     async function load() {
@@ -72,11 +63,7 @@ function FeesContent() {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, user, selectedMonth, dataVersion]);
-
-  if (authLoading || !user) {
-    return <PageLoadingFallback />;
-  }
+  }, [selectedMonth, dataVersion]);
 
   return (
     <DashboardShell>

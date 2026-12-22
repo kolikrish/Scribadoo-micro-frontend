@@ -16,33 +16,35 @@ import { TodayTimeline } from "./today-timeline";
 import { ActionQueue } from "./action-queue";
 import { AttendanceAnalyticsCard } from "./attendance-analytics-card";
 import { MonthlyCollectionCard } from "./monthly-collection-card";
-import { ClassTimerCard } from "./class-timer-card";
 import { BroadcastNoticeModal } from "./broadcast-notice-modal";
 import { QuickRollCallModal } from "./quick-roll-call-modal";
 import { QuickCollectModal } from "./quick-collect-modal";
 import { WhatsappReminderModal } from "./whatsapp-reminder-modal";
 import { RecordPaymentModal } from "@/components/fees/record-payment-modal";
 import { ReceiptModal } from "@/components/fees/receipt-modal";
-import { StatusBadge, StudentAvatar } from "@repo/ui";
 import {
   CreditCard,
   MessageCircle,
-  ArrowRight,
   ArrowUpRight,
+  ChevronRight,
+  Sparkles,
   CheckSquare,
-  CalendarClock,
-  TrendingUp,
+  Wallet,
+  Users,
+  Calendar,
 } from "lucide-react";
-import { formatTime12 } from "@/lib/utils";
 
 interface DashboardViewProps {
   initialData: ExecutiveDashboardData;
 }
 
+const MINI_BAR_HEIGHTS = [35, 58, 42, 74, 52, 88, 66, 94, 48, 70, 62, 44];
+
 export function DashboardView({ initialData }: DashboardViewProps) {
   const { profile, user } = useUser();
   const fullName = profile?.fullName || user?.email?.split("@")[0] || "Teacher";
 
+  const [activeTab, setActiveTab] = useState<"overview" | "schedule">("overview");
   const [isBroadcastOpen, setIsBroadcastOpen] = useState(false);
   const [broadcastTemplate, setBroadcastTemplate] = useState<"timing" | "fees">("timing");
   const [isQuickRollCallOpen, setIsQuickRollCallOpen] = useState(false);
@@ -80,7 +82,8 @@ export function DashboardView({ initialData }: DashboardViewProps) {
       (sum, b) => sum + (b.attendanceStats?.present || 0),
       0
     );
-    const nextUnrecorded = todayBatches.find((b) => !b.isRecordedToday) || todayBatches[0] || null;
+    const nextUnrecorded =
+      todayBatches.find((b) => !b.isRecordedToday) || todayBatches[0] || null;
     return {
       recordedToday,
       totalToday: todayBatches.length,
@@ -138,10 +141,12 @@ export function DashboardView({ initialData }: DashboardViewProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <DashboardHeader
         teacherName={fullName}
         todayFormatted={todayFormatted}
+        activeTab={activeTab}
+        onChangeTab={setActiveTab}
         onOpenQuickRollCall={() => setIsQuickRollCallOpen(true)}
         onOpenBroadcastNotice={() => {
           setBroadcastTemplate("timing");
@@ -150,299 +155,434 @@ export function DashboardView({ initialData }: DashboardViewProps) {
         onOpenQuickCollect={() => setIsQuickCollectOpen(true)}
       />
 
-      {/* Row 1: Donezo 4-card KPI grid (Hero Emerald card + 3 surface cards) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {/* Card 1: Emerald Hero */}
-        <div className="emerald-hero-card rounded-[20px] p-5 text-white shadow-md shadow-[#157046]/15 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium text-white/90">Collected</span>
+      {activeTab === "overview" && (
+        <>
+          {/* Row 1: 4 Signature Cards with Dark / Aqua / Cobalt Inner Chart Previews */}
+          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {/* Card 1: Collected (Dark Sparkline Card) */}
             <Link
               href="/fees"
-              className="w-8 h-8 rounded-full bg-white text-[#115E3A] flex items-center justify-center hover:scale-105 transition-transform"
-              title="Open Fees Ledger"
+              className="bg-white border border-[#E5E9F0] hover:border-[#CBD5E1] rounded-[24px] p-4 flex flex-col justify-between gap-3 transition-all group"
             >
-              <ArrowUpRight className="w-4 h-4" />
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-[#111315] text-white flex items-center justify-center shrink-0">
+                  <Wallet className="w-3.5 h-3.5" />
+                </div>
+                <span className="text-xs font-medium text-[#111315]">Collected</span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-2 min-w-0">
+                  <span className="font-heading text-2xl font-light tracking-tight text-[#111315] tabular-nums truncate">
+                    ₹{financials.totalCollected.toLocaleString("en-IN")}
+                  </span>
+                  <span className="inline-flex items-center text-[11px] font-medium text-[#16A368] shrink-0">
+                    <ArrowUpRight className="w-3 h-3" />
+                    {financials.clearanceRate}%
+                  </span>
+                </div>
+                <span className="text-[11px] text-[#94A3B8] shrink-0">cleared</span>
+              </div>
+
+              <div className="h-24 rounded-2xl bg-[#16181B] p-3 relative overflow-hidden flex items-end justify-between">
+                <svg
+                  viewBox="0 0 180 64"
+                  className="absolute inset-0 w-full h-full"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="darkCardArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#7BD9DC" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#7BD9DC" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0,48 L28,44 L52,50 L78,24 L106,34 L134,26 L156,30 L180,18 L180,64 L0,64 Z"
+                    fill="url(#darkCardArea)"
+                  />
+                  <path
+                    d="M0,48 L28,44 L52,50 L78,24 L106,34 L134,26 L156,30 L180,18"
+                    fill="none"
+                    stroke="#E2E8F0"
+                    strokeWidth="1.6"
+                  />
+                  <circle cx="134" cy="26" r="3" fill="#FFFFFF" />
+                </svg>
+                <div className="relative z-10 ml-auto mb-0.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-xs text-[11px] text-white tabular-nums">
+                  {financials.paidStudentsCount}/{financials.totalStudents} paid
+                </div>
+              </div>
             </Link>
-          </div>
 
-          <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight tabular-nums">
-            ₹{financials.totalCollected.toLocaleString("en-IN")}
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-emerald-100/90 tabular-nums">
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/15 text-white text-[11px] font-semibold">
-              <TrendingUp className="w-3 h-3" />
-              {financials.clearanceRate}%
-            </span>
-            <span>
-              {financials.paidStudentsCount} of {financials.totalStudents} cleared
-            </span>
-          </div>
-        </div>
-
-        {/* Card 2: Pending Dues */}
-        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium text-ink">Pending Dues</span>
+            {/* Card 2: Pending Dues (Aqua Cyan Histogram Card) */}
             <Link
               href="/fees"
-              className="w-8 h-8 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:bg-subtle text-ink flex items-center justify-center transition-colors"
-              title="Review Pending Fees"
+              className="bg-white border border-[#E5E9F0] hover:border-[#CBD5E1] rounded-[24px] p-4 flex flex-col justify-between gap-3 transition-all group"
             >
-              <ArrowUpRight className="w-4 h-4" />
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-[#111315] text-white flex items-center justify-center shrink-0">
+                  <CreditCard className="w-3.5 h-3.5" />
+                </div>
+                <span className="text-xs font-medium text-[#111315]">Pending Dues</span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-2 min-w-0">
+                  <span className="font-heading text-2xl font-light tracking-tight text-[#111315] tabular-nums truncate">
+                    ₹{financials.totalPending.toLocaleString("en-IN")}
+                  </span>
+                  <span className="text-[11px] font-medium text-[#0E7490] shrink-0">
+                    {financials.pendingStudentsCount} due
+                  </span>
+                </div>
+                <span className="text-[11px] text-[#94A3B8] shrink-0">this month</span>
+              </div>
+
+              <div className="h-24 rounded-2xl aqua-gradient-card p-3 relative overflow-hidden flex items-end gap-1.5">
+                <div className="flex-1 h-full flex items-end gap-1">
+                  {MINI_BAR_HEIGHTS.map((h, i) => (
+                    <div
+                      key={i}
+                      className={`flex-1 rounded-t-sm ${
+                        i === 7 ? "bg-white" : "bg-white/45"
+                      }`}
+                      style={{ height: `${h}%` }}
+                    />
+                  ))}
+                </div>
+                <div className="px-2.5 py-1 rounded-xl bg-[#181A1D] text-white text-[10px] font-medium shrink-0 tabular-nums">
+                  {financials.pendingStudentsCount} students
+                </div>
+              </div>
             </Link>
-          </div>
 
-          <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-ink tabular-nums">
-            ₹{financials.totalPending.toLocaleString("en-IN")}
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-muted tabular-nums">
-            <span className="px-1.5 py-0.5 rounded-md bg-[#E7F5ED] dark:bg-[#143624] text-[#157046] dark:text-[#63D699] text-[11px] font-semibold">
-              {financials.pendingStudentsCount}
-            </span>
-            <span>
-              {financials.pendingStudentsCount === 1 ? "student" : "students"} due
-            </span>
-          </div>
-        </div>
-
-        {/* Card 3: Overall Attendance */}
-        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium text-ink">Overall Attendance</span>
+            {/* Card 3: Attendance (Dark Progress Ticker Card) */}
             <Link
               href="/attendance"
-              className="w-8 h-8 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:bg-subtle text-ink flex items-center justify-center transition-colors"
-              title="View Attendance"
+              className="bg-white border border-[#E5E9F0] hover:border-[#CBD5E1] rounded-[24px] p-4 flex flex-col justify-between gap-3 transition-all group"
             >
-              <ArrowUpRight className="w-4 h-4" />
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-[#111315] text-white flex items-center justify-center shrink-0">
+                  <Users className="w-3.5 h-3.5" />
+                </div>
+                <span className="text-xs font-medium text-[#111315]">Attendance</span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-2 min-w-0">
+                  <span className="font-heading text-2xl font-light tracking-tight text-[#111315] tabular-nums">
+                    {attendanceAnalytics.totalSessions > 0
+                      ? `${attendanceAnalytics.overallRate}%`
+                      : "—"}
+                  </span>
+                  <span className="text-[11px] font-medium text-[#16A368] shrink-0">
+                    {attendanceAnalytics.totalSessions} logs
+                  </span>
+                </div>
+                <span className="text-[11px] text-[#94A3B8] shrink-0">turnout</span>
+              </div>
+
+              <div className="h-24 rounded-2xl bg-[#16181B] p-3 relative overflow-hidden flex flex-col justify-between">
+                <div className="text-[11px] text-white/80 font-mono text-right tabular-nums">
+                  {attendanceAnalytics.totalSessions > 0
+                    ? `${attendanceAnalytics.overallRate}% overall`
+                    : "No sessions"}
+                </div>
+                <div className="flex items-center gap-1 h-10">
+                  <div className="h-full w-10 rounded-lg bg-[#D8DFFE] shrink-0" />
+                  <div className="flex-1 h-full flex items-center gap-[3px]">
+                    {Array.from({ length: 18 }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        className="flex-1 h-7 rounded-full bg-white/20"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
             </Link>
-          </div>
 
-          <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-ink tabular-nums">
-            {attendanceAnalytics.totalSessions > 0
-              ? `${attendanceAnalytics.overallRate}%`
-              : "—"}
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-muted tabular-nums">
-            <span className="px-1.5 py-0.5 rounded-md bg-[#E7F5ED] dark:bg-[#143624] text-[#157046] dark:text-[#63D699] text-[11px] font-semibold">
-              {attendanceAnalytics.totalSessions}
-            </span>
-            <span>
-              {attendanceAnalytics.totalSessions === 1 ? "session" : "sessions"} logged
-            </span>
-          </div>
-        </div>
-
-        {/* Card 4: Today's Roll Call */}
-        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-medium text-ink">Today&apos;s Roll Call</span>
+            {/* Card 4: Today's Roll Call (Royal Cobalt Blue Curve Card) */}
             <Link
               href="/attendance"
-              className="w-8 h-8 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:bg-subtle text-ink flex items-center justify-center transition-colors"
-              title="Open Roll Call"
+              className="bg-white border border-[#E5E9F0] hover:border-[#CBD5E1] rounded-[24px] p-4 flex flex-col justify-between gap-3 transition-all group"
             >
-              <ArrowUpRight className="w-4 h-4" />
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-[#111315] text-white flex items-center justify-center shrink-0">
+                  <Calendar className="w-3.5 h-3.5" />
+                </div>
+                <span className="text-xs font-medium text-[#111315]">
+                  Today&apos;s Classes
+                </span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-2 min-w-0">
+                  <span className="font-heading text-2xl font-light tracking-tight text-[#111315] tabular-nums">
+                    {overviewStats.totalToday === 0
+                      ? "0"
+                      : overviewStats.recordedToday === overviewStats.totalToday
+                      ? `${overviewStats.totalPresentToday}P`
+                      : `${overviewStats.recordedToday}/${overviewStats.totalToday}`}
+                  </span>
+                  <span className="text-[11px] font-medium text-[#16A368] shrink-0">
+                    {overviewStats.totalToday} scheduled
+                  </span>
+                </div>
+                <span className="text-[11px] text-[#94A3B8] shrink-0">today</span>
+              </div>
+
+              <div className="h-24 rounded-2xl cobalt-gradient-card p-3 relative overflow-hidden flex items-start justify-end">
+                <svg
+                  viewBox="0 0 180 64"
+                  className="absolute inset-0 w-full h-full"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0,56 C35,54 55,28 90,28 L180,28"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeWidth="2"
+                  />
+                  <line
+                    x1="126"
+                    y1="28"
+                    x2="126"
+                    y2="64"
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.45"
+                    strokeDasharray="2 2"
+                  />
+                  <circle cx="126" cy="28" r="3.5" fill="#FFFFFF" />
+                </svg>
+                <span className="relative z-10 px-2.5 py-0.5 rounded-full bg-white text-[#3552F2] text-[10px] font-semibold shadow-sm tabular-nums">
+                  {overviewStats.recordedToday}/{overviewStats.totalToday} marked
+                </span>
+              </div>
             </Link>
-          </div>
+          </section>
 
-          <div className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-ink tabular-nums">
-            {overviewStats.totalToday === 0
-              ? "No classes"
-              : overviewStats.recordedToday === overviewStats.totalToday
-              ? `${overviewStats.totalPresentToday} Present`
-              : `${overviewStats.recordedToday}/${overviewStats.totalToday}`}
-          </div>
-
-          <div className="text-xs text-[#157046] dark:text-[#63D699] font-medium tabular-nums">
-            {overviewStats.totalToday}{" "}
-            {overviewStats.totalToday === 1 ? "batch" : "batches"} scheduled today
-          </div>
-        </div>
-      </section>
-
-      {/* Row 2: Bento Middle — Attendance Analytics + Today's Focus + Today's Batches */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-6">
-          <AttendanceAnalyticsCard
-            points={attendanceAnalytics?.points || []}
-            allBatches={allBatchesList}
-          />
-        </div>
-
-        {/* Reminders / Next Class Focus card (Donezo middle bento card) */}
-        <section className="lg:col-span-3 bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-heading font-light text-ink">
-              Class Focus
-            </h2>
-            <CalendarClock className="w-4 h-4 text-[#157046] dark:text-[#63D699]" />
-          </div>
-
-          {overviewStats.nextUnrecorded ? (
-            <div className="space-y-1.5">
-              <div className="text-xs font-medium text-[#157046] dark:text-[#63D699]">
-                {overviewStats.nextUnrecorded.isRecordedToday
-                  ? "Recorded Batch"
-                  : "Next Roll Call"}
+          {/* Row 2: 3-Column Bento — Cobalt Focus + Turnout Balance Chart + Dark Ledger Panel */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            {/* Left (3 cols): Cobalt Glow Class Focus Card (matching Question of the day in design.jpg) */}
+            <section className="lg:col-span-3 assistant-glow-card border border-[#E5E9F0] rounded-[24px] p-5 flex flex-col justify-between items-center text-center relative overflow-hidden min-h-[320px]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E5E9F0] text-[11px] font-medium text-[#111315] shadow-2xs relative z-10">
+                <Sparkles className="w-3 h-3 text-[#4C6FFF]" />
+                <span>Class of the day</span>
               </div>
-              <div className="font-heading text-xl font-bold text-ink leading-snug">
-                {overviewStats.nextUnrecorded.name}
+
+              {/* Stylized radial cobalt bloom matching reference */}
+              <svg
+                viewBox="0 0 160 90"
+                className="w-36 h-20 my-2 opacity-90"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#6D87FF" />
+                    <stop offset="100%" stopColor="#2D48E8" />
+                  </linearGradient>
+                </defs>
+                {[-65, -40, -15, 15, 40, 65].map((deg, idx) => (
+                  <ellipse
+                    key={idx}
+                    cx="80"
+                    cy="52"
+                    rx="9"
+                    ry="34"
+                    fill="url(#petalGrad)"
+                    opacity={idx % 2 === 0 ? "0.9" : "0.75"}
+                    transform={`rotate(${deg} 80 78)`}
+                  />
+                ))}
+              </svg>
+
+              <div className="space-y-3 relative z-10 w-full mt-auto">
+                <p className="font-heading text-base font-light text-white drop-shadow-xs leading-snug px-2">
+                  {overviewStats.nextUnrecorded &&
+                  !overviewStats.nextUnrecorded.isRecordedToday
+                    ? `Ready to mark roll call for ${overviewStats.nextUnrecorded.name}?`
+                    : overviewStats.totalToday > 0
+                    ? `All ${overviewStats.totalToday} classes today are on track.`
+                    : `Open daily roll call or broadcast a class notice.`}
+                </p>
+
+                <div className="flex items-center justify-center gap-2">
+                  <Link
+                    href="/batches"
+                    className="w-7 h-7 rounded-full bg-white/25 border border-white/40 text-white text-[10px] font-semibold flex items-center justify-center hover:bg-white/35 transition-colors"
+                    title="Batches"
+                  >
+                    B
+                  </Link>
+                  <Link
+                    href="/students"
+                    className="w-7 h-7 rounded-full bg-white text-[#3552F2] text-[10px] font-semibold flex items-center justify-center shadow-xs"
+                    title="Students"
+                  >
+                    S
+                  </Link>
+                  <Link
+                    href="/fees"
+                    className="w-7 h-7 rounded-full bg-white/25 border border-white/40 text-white text-[10px] font-semibold flex items-center justify-center hover:bg-white/35 transition-colors"
+                    title="Fees"
+                  >
+                    ₹
+                  </Link>
+                </div>
+
+                {overviewStats.nextUnrecorded &&
+                !overviewStats.nextUnrecorded.isRecordedToday ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleMarkAllPresent(overviewStats.nextUnrecorded!.id)
+                    }
+                    className="w-full h-11 rounded-full bg-[#111315] hover:bg-[#24292F] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+                  >
+                    <CheckSquare className="w-3.5 h-3.5" />
+                    <span>Mark All Present</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsQuickRollCallOpen(true)}
+                    className="w-full h-11 rounded-full bg-[#111315] hover:bg-[#24292F] text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+                  >
+                    <CheckSquare className="w-3.5 h-3.5" />
+                    <span>Start Roll Call</span>
+                  </button>
+                )}
               </div>
-              <p className="text-xs text-muted tabular-nums">
-                Time:{" "}
-                {overviewStats.nextUnrecorded.startTime
-                  ? formatTime12(overviewStats.nextUnrecorded.startTime)
-                  : "Flexible"}{" "}
-                · {overviewStats.nextUnrecorded.studentCount} students
-              </p>
+            </section>
+
+            {/* Center (5 cols): Attendance Turnout Balance Chart */}
+            <div className="lg:col-span-5">
+              <AttendanceAnalyticsCard
+                points={attendanceAnalytics?.points || []}
+                allBatches={allBatchesList}
+              />
             </div>
-          ) : (
-            <div className="space-y-1.5">
-              <div className="font-heading text-lg font-bold text-ink">
-                No Classes Today
+
+            {/* Right (4 cols): Dark Contrast Pending Fees Panel (matching Holding card in design.jpg) */}
+            <section className="lg:col-span-4 bg-white border border-[#E5E9F0] rounded-[24px] p-4 flex flex-col justify-between gap-3">
+              <div className="flex items-center justify-between px-1">
+                <h2 className="font-heading text-base font-light text-[#111315]">
+                  Pending Fees
+                </h2>
+                <Link
+                  href="/fees"
+                  className="text-xs font-medium text-[#64748B] hover:text-[#111315] inline-flex items-center gap-0.5 transition-colors"
+                >
+                  <span>See all fees</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
-              <p className="text-xs text-muted leading-relaxed">
-                Start an instant roll call or review attendance for any batch.
-              </p>
-            </div>
-          )}
 
-          {overviewStats.nextUnrecorded &&
-          !overviewStats.nextUnrecorded.isRecordedToday ? (
-            <button
-              type="button"
-              onClick={() => handleMarkAllPresent(overviewStats.nextUnrecorded!.id)}
-              className="w-full h-11 px-4 rounded-full emerald-hero-card hover:opacity-95 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm shadow-[#157046]/20 transition-all active:scale-[0.98] cursor-pointer"
-            >
-              <CheckSquare className="w-4 h-4" />
-              <span>Mark All Present</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setIsQuickRollCallOpen(true)}
-              className="w-full h-11 px-4 rounded-full emerald-hero-card hover:opacity-95 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm shadow-[#157046]/20 transition-all active:scale-[0.98] cursor-pointer"
-            >
-              <CheckSquare className="w-4 h-4" />
-              <span>Start Roll Call</span>
-            </button>
-          )}
-        </section>
+              <div className="bg-[#131518] text-white rounded-[24px] p-4 flex-1 flex flex-col justify-between">
+                <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+                  <span className="text-[11px] font-medium text-[#8E95A2]">
+                    Due Balances ({overdueStudents.length})
+                  </span>
+                  <span className="text-[11px] font-mono text-[#7BD9DC] tabular-nums">
+                    ₹{financials.totalPending.toLocaleString("en-IN")} total
+                  </span>
+                </div>
 
-        <div className="lg:col-span-3">
+                {overdueStudents.length === 0 ? (
+                  <div className="py-10 text-center text-xs text-[#8E95A2]">
+                    All enrolled students are cleared for {financials.month}.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-white/[0.07] max-h-[250px] overflow-y-auto pr-0.5">
+                    {overdueStudents.slice(0, 5).map((student, idx) => (
+                      <div
+                        key={student.studentId}
+                        className="py-3 flex items-center justify-between gap-2.5"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div
+                            className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
+                              idx % 2 === 0
+                                ? "bg-[#7BD9DC] text-[#111315]"
+                                : "bg-[#4C6FFF] text-white"
+                            }`}
+                          >
+                            {student.studentName
+                              .split(" ")
+                              .map((w) => w[0])
+                              .join("")
+                              .slice(0, 2)
+                              .toUpperCase()}
+                          </div>
+
+                          <div className="min-w-0">
+                            <Link
+                              href={`/students/${student.studentId}`}
+                              className="text-xs font-medium text-white hover:underline truncate block capitalize"
+                            >
+                              {student.studentName}
+                            </Link>
+                            <div className="text-[11px] text-[#8E95A2] truncate">
+                              {student.enrolledBatchNames.join(", ") || "Batch"}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs font-medium text-white tabular-nums">
+                            ₹{student.balanceRemaining.toLocaleString("en-IN")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setReminderStudent(student)}
+                            className="w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/80 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                            title="WhatsApp Reminder"
+                          >
+                            <MessageCircle className="w-3 h-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleOpenPayment(student)}
+                            className="h-7 px-2.5 rounded-full bg-white text-[#111315] hover:bg-[#E2E8F0] text-[11px] font-medium transition-colors cursor-pointer"
+                            title="Collect Fee"
+                          >
+                            Collect
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          </div>
+        </>
+      )}
+
+      {/* Row 3 (or primary view when "Schedule & Alerts" tab selected): Schedule, Collections, and Action Queue */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-7 space-y-4">
           <TodayTimeline
             todayBatches={todayBatches}
             onMarkAllPresent={handleMarkAllPresent}
           />
+          <ActionQueue
+            unrecordedBatches={actionQueue.unrecordedTodayBatches}
+            consecutiveAbsences={actionQueue.consecutiveAbsences}
+            overdueSummary={actionQueue.overdueSummary}
+            teacherName={fullName}
+            onMarkAllPresent={handleMarkAllPresent}
+            onOpenBroadcastFeeReminder={() => {
+              setBroadcastTemplate("fees");
+              setIsBroadcastOpen(true);
+            }}
+          />
         </div>
-      </div>
 
-      {/* Row 3: Bento Bottom — Pending Fee Collections + Half-Donut Progress + Dark Wave Timer */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <section className="lg:col-span-5 bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
-            <div className="flex items-baseline gap-2.5">
-              <h2 className="text-base font-heading font-light text-ink">
-                Pending Fee Collections
-              </h2>
-              <span className="text-xs text-muted tabular-nums">
-                {overdueStudents.length}
-              </span>
-            </div>
-
-            <Link
-              href="/fees"
-              className="h-7 px-3 rounded-full border border-black/[0.09] dark:border-white/[0.12] hover:bg-subtle text-xs font-medium text-ink inline-flex items-center gap-1 transition-colors group"
-            >
-              <span>View all</span>
-              <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-
-          {overdueStudents.length === 0 ? (
-            <div className="px-5 py-10 text-center flex-1 flex items-center justify-center">
-              <p className="text-xs font-medium text-muted">
-                All enrolled students are cleared for {financials.month}.
-              </p>
-            </div>
-          ) : (
-            <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06] max-h-[320px] overflow-y-auto flex-1">
-              {overdueStudents.map((student) => {
-                const isPartial =
-                  student.amountDue > student.balanceRemaining &&
-                  student.balanceRemaining > 0;
-                return (
-                  <div
-                    key={student.studentId}
-                    className="px-5 py-3 hover:bg-subtle/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 transition-colors"
-                  >
-                    <div className="flex items-center justify-between sm:justify-start gap-3 min-w-0">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <StudentAvatar name={student.studentName} size="md" />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <Link
-                              href={`/students/${student.studentId}`}
-                              className="text-sm font-semibold text-ink hover:text-[#157046] dark:hover:text-[#63D699] truncate capitalize"
-                            >
-                              {student.studentName}
-                            </Link>
-                            <StatusBadge
-                              status={isPartial ? "partially_paid" : "pending"}
-                              label={isPartial ? "Partial" : "Pending"}
-                            />
-                          </div>
-                          <div className="text-xs text-muted truncate mt-0.5">
-                            {student.parentName || "Parent"} ·{" "}
-                            {student.enrolledBatchNames.join(", ") || "Batch"}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="text-right sm:hidden shrink-0">
-                        <div className="text-sm font-semibold text-ink tabular-nums">
-                          ₹{student.balanceRemaining.toLocaleString("en-IN")}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-end sm:justify-start gap-2.5 shrink-0">
-                      <div className="text-right hidden sm:block">
-                        <div className="text-sm font-semibold text-ink tabular-nums">
-                          ₹{student.balanceRemaining.toLocaleString("en-IN")}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          onClick={() => setReminderStudent(student)}
-                          className="h-8 w-8 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-muted hover:text-[#157046] dark:hover:text-[#63D699] flex items-center justify-center transition-colors cursor-pointer active:scale-95"
-                          title="Send WhatsApp Reminder"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => handleOpenPayment(student)}
-                          className="h-8 px-3 rounded-full bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer active:scale-95"
-                          title="Collect Payment"
-                        >
-                          <CreditCard className="w-3.5 h-3.5" />
-                          <span>Collect</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5">
           <MonthlyCollectionCard
             month={financials.month}
             totalBilled={financials.totalBilled}
@@ -454,24 +594,7 @@ export function DashboardView({ initialData }: DashboardViewProps) {
             pendingStudentsCount={financials.pendingStudentsCount}
           />
         </div>
-
-        <div className="lg:col-span-3">
-          <ClassTimerCard />
-        </div>
       </div>
-
-      {/* Follow-ups & Alerts */}
-      <ActionQueue
-        unrecordedBatches={actionQueue.unrecordedTodayBatches}
-        consecutiveAbsences={actionQueue.consecutiveAbsences}
-        overdueSummary={actionQueue.overdueSummary}
-        teacherName={fullName}
-        onMarkAllPresent={handleMarkAllPresent}
-        onOpenBroadcastFeeReminder={() => {
-          setBroadcastTemplate("fees");
-          setIsBroadcastOpen(true);
-        }}
-      />
 
       {/* Action modals */}
       <BroadcastNoticeModal

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
-import { useTheme } from "next-themes";
 import { BarChart2, LineChart as LineChartIcon } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -23,10 +22,7 @@ interface AttendanceAnalyticsCardProps {
 }
 
 type TimeRangeOption = "7d" | "14d" | "30d";
-type ChartTypeOption = "bar" | "area";
-
-const BAR_GREENS_LIGHT = ["#157046", "#2BA368", "#5EC792", "#0E4C2F"];
-const BAR_GREENS_DARK = ["#229860", "#38BA7A", "#68D89E", "#156E44"];
+type ChartTypeOption = "area" | "bar";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function CustomChartTooltip({ active, payload }: any) {
@@ -34,23 +30,20 @@ function CustomChartTooltip({ active, payload }: any) {
   const data = payload[0].payload;
   if (!data.hasSession) {
     return (
-      <div className="px-3 py-2 rounded-xl border border-emerald-900/20 bg-[#0D291C] text-white text-xs pointer-events-none shadow-lg">
+      <div className="px-3 py-2 rounded-xl bg-[#181A1D] text-white text-xs pointer-events-none shadow-lg">
         <div className="font-semibold">{data.fullDate}</div>
-        <div className="opacity-75 mt-0.5">No class scheduled or recorded</div>
+        <div className="text-white/70 mt-0.5">No class scheduled</div>
       </div>
     );
   }
 
   return (
-    <div className="p-3 rounded-xl border border-emerald-900/20 bg-[#0D291C] text-white text-xs pointer-events-none space-y-1 shadow-lg">
+    <div className="p-3 rounded-xl bg-[#181A1D] text-white text-xs pointer-events-none space-y-1 shadow-xl">
       <div className="flex items-center justify-between gap-4 font-semibold">
-        <span>{data.fullDate}</span>
-        <span className="tabular-nums px-2 py-0.5 rounded-full bg-[#198250] text-white">
-          {data.rate}% turnout
-        </span>
+        <span>{data.rate}% turnout</span>
       </div>
-      <div className="opacity-80">{data.batchName}</div>
-      <div className="opacity-90 tabular-nums pt-1 border-t border-white/10 flex items-center gap-2">
+      <div className="text-[11px] text-white/70">{data.fullDate} · {data.batchName}</div>
+      <div className="text-[11px] text-white/85 tabular-nums pt-1 border-t border-white/10 flex items-center gap-2">
         <span>{data.present} present</span>
         <span>·</span>
         <span>{data.absent} absent</span>
@@ -69,17 +62,14 @@ export function AttendanceAnalyticsCard({
   points,
   allBatches,
 }: AttendanceAnalyticsCardProps) {
-  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [range, setRange] = useState<TimeRangeOption>("7d");
-  const [chartType, setChartType] = useState<ChartTypeOption>("bar");
+  const [range, setRange] = useState<TimeRangeOption>("14d");
+  const [chartType, setChartType] = useState<ChartTypeOption>("area");
   const [selectedBatchId, setSelectedBatchId] = useState<string>("all");
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const isDark = resolvedTheme === "dark";
 
   const batchFilteredPoints = useMemo(() => {
     if (selectedBatchId === "all") return points;
@@ -96,10 +86,8 @@ export function AttendanceAnalyticsCard({
       d.setDate(d.getDate() - i);
       const dateStr = d.toISOString().split("T")[0];
       const dayNum = d.getDate();
-      const weekdayLetter = d.toLocaleDateString("en-IN", { weekday: "narrow" });
       const monthShort = d.toLocaleDateString("en-IN", { month: "short" });
       const formattedDate = i === 0 ? "Today" : `${dayNum} ${monthShort}`;
-      const shortTick = range === "7d" ? (i === 0 ? "Today" : weekdayLetter) : i === 0 ? "Today" : `${dayNum}`;
       const fullDate = d.toLocaleDateString("en-IN", {
         weekday: "short",
         day: "numeric",
@@ -128,7 +116,6 @@ export function AttendanceAnalyticsCard({
         result.push({
           date: dateStr,
           formattedDate,
-          shortTick,
           fullDate,
           hasSession: true,
           present: totalPresent,
@@ -137,7 +124,7 @@ export function AttendanceAnalyticsCard({
           holiday: totalHoliday,
           total: totalActive,
           rate,
-          barRate: Math.max(rate, 16),
+          barRate: Math.max(rate, 12),
           batchName: batchNames,
           isToday: i === 0,
         });
@@ -145,7 +132,6 @@ export function AttendanceAnalyticsCard({
         result.push({
           date: dateStr,
           formattedDate,
-          shortTick,
           fullDate,
           hasSession: false,
           present: 0,
@@ -154,7 +140,7 @@ export function AttendanceAnalyticsCard({
           holiday: 0,
           total: 0,
           rate: null as number | null,
-          barRate: 58,
+          barRate: 14,
           batchName: "",
           isToday: i === 0,
         });
@@ -192,288 +178,219 @@ export function AttendanceAnalyticsCard({
         <text
           x={0}
           y={0}
-          dy={14}
+          dy={12}
           textAnchor="middle"
-          fontSize={11}
-          fontWeight={isToday ? 700 : 500}
-          fill={
-            isToday
-              ? isDark
-                ? "#63D699"
-                : "#157046"
-              : isDark
-              ? "#8EA296"
-              : "#637369"
-          }
+          fontSize={10}
+          fontWeight={isToday ? 600 : 400}
+          fill={isToday ? "#111315" : "#94A3B8"}
         >
-          {item.shortTick}
+          {isToday ? "Today" : item.formattedDate.split(" ")[0]}
         </text>
       </g>
     );
   };
 
   return (
-    <section className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden flex flex-col justify-between h-full">
-      <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-        <div className="flex items-baseline gap-2.5">
-          <h2 className="text-base font-heading font-light text-ink">
-            Attendance Analytics
-          </h2>
-          <span className="text-xs text-muted tabular-nums">
-            {summary.sessionCount > 0 ? `${summary.avgRate}% avg` : "No logs"}
+    <section className="bg-white border border-[#E5E9F0] rounded-[24px] p-5 flex flex-col justify-between h-full">
+      {/* Top metric + circular chart toggle buttons (matching Total balance card in design.jpg) */}
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <span className="text-xs font-medium text-[#64748B]">
+            Average Turnout
           </span>
-        </div>
-
-        <div className="flex items-center justify-between xl:justify-end gap-2 w-full xl:w-auto overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1.5 min-w-0 flex-1 xl:flex-initial">
-            <div className="flex items-center p-0.5 rounded-full bg-subtle border border-black/[0.06] dark:border-white/[0.08] shrink-0">
-              <button
-                onClick={() => setChartType("bar")}
-                className={`p-1.5 rounded-full transition-colors cursor-pointer ${
-                  chartType === "bar"
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
-                    : "text-muted hover:text-ink"
-                }`}
-                title="Capsule Bar Chart"
-              >
-                <BarChart2 className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => setChartType("area")}
-                className={`p-1.5 rounded-full transition-colors cursor-pointer ${
-                  chartType === "area"
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
-                    : "text-muted hover:text-ink"
-                }`}
-                title="Trend Line Chart"
-              >
-                <LineChartIcon className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <select
-              value={selectedBatchId}
-              onChange={(e) => setSelectedBatchId(e.target.value)}
-              className="h-8 px-3 rounded-full bg-subtle border border-black/[0.06] dark:border-white/[0.08] text-xs font-medium text-ink focus:outline-none min-w-0 flex-1 xl:w-auto truncate cursor-pointer"
-            >
-              <option value="all">All Batches</option>
-              {allBatches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex items-center p-0.5 rounded-full bg-subtle border border-black/[0.06] dark:border-white/[0.08] shrink-0">
-            {(
-              [
-                { id: "7d", label: "7D" },
-                { id: "14d", label: "14D" },
-                { id: "30d", label: "30D" },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                onClick={() => setRange(opt.id)}
-                className={`h-7 px-2.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  range === opt.id
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
-                    : "text-muted hover:text-ink"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Inline summary metrics */}
-      <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07]">
-        <div className="px-5 py-3">
-          <div className="text-[11px] text-muted">Avg Turnout</div>
-          <div className="font-heading text-lg font-bold tracking-tight text-ink mt-0.5 tabular-nums">
-            {summary.sessionCount > 0 ? `${summary.avgRate}%` : "—"}
-          </div>
-        </div>
-
-        <div className="px-5 py-3">
-          <div className="text-[11px] text-muted">Classes Held</div>
-          <div className="font-heading text-lg font-bold tracking-tight text-ink mt-0.5 tabular-nums">
-            {summary.sessionCount}
-          </div>
-        </div>
-
-        <div className="px-5 py-3">
-          <div className="text-[11px] text-muted">Peak Turnout</div>
-          <div className="font-heading text-lg font-bold tracking-tight text-ink mt-0.5 tabular-nums truncate">
-            {summary.peakPresent}{" "}
-            <span className="text-xs font-normal font-sans text-muted">
-              students
+          <div className="flex items-baseline gap-3 mt-1">
+            <h2 className="font-heading text-3xl sm:text-4xl font-light tracking-tight text-[#111315] tabular-nums">
+              {summary.sessionCount > 0 ? `${summary.avgRate}%` : "—"}
+            </h2>
+            <span className="text-xs font-medium text-[#16A368] tabular-nums">
+              {summary.sessionCount} sessions · Peak {summary.peakPresent}
             </span>
           </div>
         </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setChartType("bar")}
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              chartType === "bar"
+                ? "bg-[#111315] text-white border-[#111315]"
+                : "bg-white text-[#64748B] border-[#E5E9F0] hover:text-[#111315]"
+            }`}
+            title="Bar Chart"
+          >
+            <BarChart2 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setChartType("area")}
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              chartType === "area"
+                ? "bg-[#111315] text-white border-[#111315]"
+                : "bg-white text-[#64748B] border-[#E5E9F0] hover:text-[#111315]"
+            }`}
+            title="Area Chart"
+          >
+            <LineChartIcon className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
-      <div className="px-4 sm:px-5 pt-5 pb-4">
-        <div className="h-52 w-full">
-          {mounted ? (
-            <ResponsiveContainer width="100%" height="100%">
-              {chartType === "bar" ? (
-                <BarChart
-                  data={chartData}
-                  barCategoryGap={range === "7d" ? "20%" : "22%"}
-                  margin={{ top: 10, right: 6, left: -20, bottom: 4 }}
+      {/* Aqua/slate chart body */}
+      <div className="h-52 w-full my-3">
+        {mounted ? (
+          <ResponsiveContainer width="100%" height="100%">
+            {chartType === "bar" ? (
+              <BarChart
+                data={chartData}
+                barCategoryGap="24%"
+                margin={{ top: 10, right: 6, left: -18, bottom: 0 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="#EEF2F6"
+                />
+                <XAxis
+                  dataKey="formattedDate"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={renderCustomTick}
+                  interval={range === "30d" ? 3 : range === "14d" ? 1 : 0}
+                />
+                <YAxis
+                  domain={[0, 100]}
+                  ticks={[0, 50, 100]}
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fontSize: 10, fill: "#94A3B8" }}
+                  tickFormatter={(v) => `${v}%`}
+                />
+                <Tooltip
+                  content={<CustomChartTooltip />}
+                  cursor={{ fill: "#F1F5F9" }}
+                />
+                <Bar
+                  dataKey="barRate"
+                  radius={[6, 6, 0, 0]}
+                  isAnimationActive={true}
+                  animationDuration={550}
                 >
-                  <defs>
-                    <pattern
-                      id="barDiagonalHatch"
-                      width="8"
-                      height="8"
-                      patternTransform="rotate(45 0 0)"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <rect
-                        width="8"
-                        height="8"
-                        fill={isDark ? "#18231D" : "#F3F5F4"}
-                      />
-                      <line
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="8"
-                        stroke={isDark ? "#33483C" : "#B9C5BD"}
-                        strokeWidth="3"
-                      />
-                    </pattern>
-                  </defs>
+                  {chartData.map((entry, index) => (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={
+                        !entry.hasSession
+                          ? "#EEF2F6"
+                          : entry.isToday
+                          ? "#4C6FFF"
+                          : "#7BD9DC"
+                      }
+                    />
+                  ))}
+                </Bar>
+              </BarChart>
+            ) : (
+              <AreaChart
+                data={chartData}
+                margin={{ top: 10, right: 6, left: -18, bottom: 0 }}
+              >
+                <defs>
+                  <linearGradient id="aquaBalanceFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#7BD9DC" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#7BD9DC" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="#EEF2F6"
+                />
+                <XAxis
+                  dataKey="formattedDate"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={renderCustomTick}
+                  interval={range === "30d" ? 3 : range === "14d" ? 1 : 0}
+                />
+                <YAxis
+                  domain={[0, 100]}
+                  ticks={[0, 50, 100]}
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fontSize: 10, fill: "#94A3B8" }}
+                  tickFormatter={(v) => `${v}%`}
+                />
+                <Tooltip content={<CustomChartTooltip />} />
+                <Area
+                  type="monotone"
+                  dataKey="rate"
+                  connectNulls={true}
+                  stroke="#5CCED6"
+                  strokeWidth={2.2}
+                  fillOpacity={1}
+                  fill="url(#aquaBalanceFill)"
+                  dot={{
+                    r: 3,
+                    strokeWidth: 1.5,
+                    fill: "#FFFFFF",
+                    stroke: "#5CCED6",
+                  }}
+                  activeDot={{
+                    r: 5,
+                    strokeWidth: 2,
+                    fill: "#111315",
+                    stroke: "#FFFFFF",
+                  }}
+                  isAnimationActive={true}
+                  animationDuration={600}
+                />
+              </AreaChart>
+            )}
+          </ResponsiveContainer>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-xs text-[#94A3B8]">
+            Loading chart...
+          </div>
+        )}
+      </div>
 
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                    stroke={isDark ? "#1F2E26" : "#EAEFEA"}
-                  />
-                  <XAxis
-                    dataKey="formattedDate"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={renderCustomTick}
-                    interval={range === "30d" ? 3 : range === "14d" ? 1 : 0}
-                  />
-                  <YAxis
-                    domain={[0, 100]}
-                    ticks={[0, 50, 100]}
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{
-                      fontSize: 10,
-                      fill: isDark ? "#8EA296" : "#637369",
-                    }}
-                    tickFormatter={(v) => `${v}%`}
-                  />
-                  <Tooltip
-                    content={<CustomChartTooltip />}
-                    cursor={{ fill: isDark ? "#1B282150" : "#E7F5ED60" }}
-                  />
-                  <Bar
-                    dataKey="barRate"
-                    radius={[16, 16, 16, 16]}
-                    maxBarSize={38}
-                    isAnimationActive={true}
-                    animationDuration={600}
-                    animationEasing="ease-out"
-                  >
-                    {chartData.map((entry, index) => {
-                      const palette = isDark ? BAR_GREENS_DARK : BAR_GREENS_LIGHT;
-                      const fillColor = !entry.hasSession
-                        ? "url(#barDiagonalHatch)"
-                        : entry.isToday
-                        ? isDark
-                          ? "#28A76B"
-                          : "#0E4C2F"
-                        : palette[index % palette.length];
-
-                      return <Cell key={`cell-${index}`} fill={fillColor} />;
-                    })}
-                  </Bar>
-                </BarChart>
-              ) : (
-                <AreaChart
-                  data={chartData}
-                  margin={{ top: 10, right: 6, left: -20, bottom: 4 }}
-                >
-                  <defs>
-                    <linearGradient id="emeraldTurnoutFade" x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="0%"
-                        stopColor={isDark ? "#28A76B" : "#157046"}
-                        stopOpacity={0.28}
-                      />
-                      <stop
-                        offset="100%"
-                        stopColor={isDark ? "#28A76B" : "#157046"}
-                        stopOpacity={0}
-                      />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                    stroke={isDark ? "#1F2E26" : "#EAEFEA"}
-                  />
-                  <XAxis
-                    dataKey="formattedDate"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={renderCustomTick}
-                    interval={range === "30d" ? 3 : range === "14d" ? 1 : 0}
-                  />
-                  <YAxis
-                    domain={[0, 100]}
-                    ticks={[0, 50, 100]}
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{
-                      fontSize: 10,
-                      fill: isDark ? "#8EA296" : "#637369",
-                    }}
-                    tickFormatter={(v) => `${v}%`}
-                  />
-                  <Tooltip content={<CustomChartTooltip />} />
-                  <Area
-                    type="monotone"
-                    dataKey="rate"
-                    connectNulls={true}
-                    stroke={isDark ? "#4AD28E" : "#157046"}
-                    strokeWidth={2.5}
-                    fillOpacity={1}
-                    fill="url(#emeraldTurnoutFade)"
-                    dot={{
-                      r: 3.5,
-                      strokeWidth: 2,
-                      fill: isDark ? "#131C17" : "#FFFFFF",
-                      stroke: isDark ? "#4AD28E" : "#157046",
-                    }}
-                    activeDot={{
-                      r: 5,
-                      strokeWidth: 0,
-                      fill: isDark ? "#63D699" : "#157046",
-                    }}
-                    isAnimationActive={true}
-                    animationDuration={650}
-                    animationEasing="ease-out"
-                  />
-                </AreaChart>
-              )}
-            </ResponsiveContainer>
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-xs text-muted">
-              Loading chart...
-            </div>
-          )}
+      {/* Bottom range selector + batch filter (matching 1W [1M] 3M 6M YTD in design.jpg) */}
+      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F4F8] flex-wrap">
+        <div className="flex items-center gap-1">
+          {(
+            [
+              { id: "7d", label: "7D" },
+              { id: "14d", label: "14D" },
+              { id: "30d", label: "30D" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              onClick={() => setRange(opt.id)}
+              className={`h-7 px-3 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                range === opt.id
+                  ? "bg-[#111315] text-white"
+                  : "text-[#64748B] hover:text-[#111315] hover:bg-[#F3F5F9]"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
+
+        <select
+          value={selectedBatchId}
+          onChange={(e) => setSelectedBatchId(e.target.value)}
+          className="h-7 px-3 rounded-full bg-[#F3F5F9] border border-[#E5E9F0] text-[11px] font-medium text-[#111315] focus:outline-none cursor-pointer max-w-[170px] truncate"
+        >
+          <option value="all">All Batches</option>
+          {allBatches.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </select>
       </div>
     </section>
   );

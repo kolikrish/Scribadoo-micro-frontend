@@ -9,7 +9,6 @@ import {
   getStudentFeeHistory,
   getTeacherBatches,
   useDataVersion,
-  useUser,
   type BatchItem,
   type StudentAttendanceSummary,
   type StudentFeeHistory,
@@ -23,7 +22,6 @@ function StudentDetailContent() {
   const params = useParams<{ id: string }>();
   const studentId = params?.id || "";
 
-  const { user, isLoading: authLoading } = useUser();
   const dataVersion = useDataVersion();
 
   const [student, setStudent] = useState<StudentItem | null>(null);
@@ -40,13 +38,7 @@ function StudentDetailContent() {
   const [notFoundState, setNotFoundState] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      window.location.assign("/login");
-    }
-  }, [authLoading, user]);
-
-  useEffect(() => {
-    if (authLoading || !user || !studentId) return;
+    if (!studentId) return;
     let cancelled = false;
 
     async function load() {
@@ -80,11 +72,7 @@ function StudentDetailContent() {
     return () => {
       cancelled = true;
     };
-  }, [authLoading, user, studentId, dataVersion]);
-
-  if (authLoading || !user) {
-    return <PageLoadingFallback />;
-  }
+  }, [studentId, dataVersion]);
 
   return (
     <DashboardShell>
@@ -94,15 +82,15 @@ function StudentDetailContent() {
         </div>
       ) : notFoundState || !student ? (
         <div className="mx-auto max-w-md py-16 text-center">
-          <h1 className="font-heading text-xl font-light text-[#18181B] dark:text-[#EDEDED]">
+          <h1 className="font-heading text-xl font-light text-[#18181B]">
             Student not found
           </h1>
-          <p className="mt-2 text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          <p className="mt-2 text-xs text-[#71717A]">
             This student record may have been deleted from your local workspace.
           </p>
           <Link
             href="/students"
-            className="mt-5 inline-flex h-9 items-center rounded-xl bg-[#18181B] dark:bg-[#EDEDED] px-4 text-xs font-semibold text-white dark:text-[#121212]"
+            className="mt-5 inline-flex h-9 items-center rounded-xl bg-[#18181B] px-4 text-xs font-semibold text-white"
           >
             Back to students
           </Link>

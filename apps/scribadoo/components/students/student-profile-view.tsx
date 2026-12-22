@@ -163,7 +163,7 @@ export function StudentProfileView({
             type="button"
             onClick={handleToggleArchive}
             disabled={isArchiving}
-            className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+            className="h-9 px-3.5 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
           >
             {isArchiving
               ? "Saving..."
@@ -175,7 +175,7 @@ export function StudentProfileView({
           <button
             type="button"
             onClick={handleOpenModal}
-            className="h-9 flex items-center gap-1.5 px-3.5 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="h-9 flex items-center gap-1.5 px-3.5 rounded-xl bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" />
             <span>Edit student</span>
@@ -184,7 +184,7 @@ export function StudentProfileView({
       </div>
 
       {/* Student profile header */}
-      <section className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <section className="bg-surface rounded-[24px] border border-[#E5E9F0] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <div className="flex items-center gap-4 min-w-0">
           <StudentAvatar name={student.full_name} size="lg" />
 
@@ -199,7 +199,7 @@ export function StudentProfileView({
                 </span>
               )}
               {student.is_archived && (
-                <span className="px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium text-muted">
+                <span className="px-2 py-0.5 rounded-md border border-black/[0.08] text-xs font-medium text-muted">
                   Archived
                 </span>
               )}
@@ -216,7 +216,7 @@ export function StudentProfileView({
           </div>
         </div>
 
-        <div className="sm:text-right shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-black/[0.06] dark:border-white/[0.07] w-full sm:w-auto flex sm:flex-col justify-between sm:justify-start items-center sm:items-end">
+        <div className="sm:text-right shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-black/[0.06] w-full sm:w-auto flex sm:flex-col justify-between sm:justify-start items-center sm:items-end">
           <span className="font-heading text-xl sm:text-2xl font-bold text-ink tabular-nums">
             ₹{totalMonthlyFee.toLocaleString("en-IN")}
             <span className="text-xs font-normal text-muted">/mo</span>
@@ -230,8 +230,8 @@ export function StudentProfileView({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Attendance summary and recent records */}
-          <section className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] overflow-hidden">
-            <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
+          <section className="bg-surface rounded-[24px] border border-[#E5E9F0] overflow-hidden">
+            <div className="px-5 py-4 border-b border-black/[0.06] flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-light text-ink">
                   Attendance Record
@@ -254,20 +254,20 @@ export function StudentProfileView({
               </div>
             ) : (
               <div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-black/[0.06] dark:border-white/[0.07]">
-                  <div className="px-5 py-3.5 border-r border-b sm:border-b-0 border-black/[0.06] dark:border-white/[0.07]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-black/[0.06]">
+                  <div className="px-5 py-3.5 border-r border-b sm:border-b-0 border-black/[0.06]">
                     <span className="text-xs text-muted">Total classes</span>
                     <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.totalDays}
                     </span>
                   </div>
-                  <div className="px-5 py-3.5 border-b sm:border-b-0 sm:border-r border-black/[0.06] dark:border-white/[0.07]">
+                  <div className="px-5 py-3.5 border-b sm:border-b-0 sm:border-r border-black/[0.06]">
                     <span className="text-xs text-muted">Present</span>
                     <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.presentDays}
                     </span>
                   </div>
-                  <div className="px-5 py-3.5 border-r border-black/[0.06] dark:border-white/[0.07]">
+                  <div className="px-5 py-3.5 border-r border-black/[0.06]">
                     <span className="text-xs text-muted">Absent</span>
                     <span className="font-heading text-xl font-bold text-ink mt-0.5 block tabular-nums">
                       {attendanceSummary.absentDays}
@@ -281,11 +281,11 @@ export function StudentProfileView({
                   </div>
                 </div>
 
-                <div className="px-5 py-2.5 bg-subtle/70 border-b border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-muted">
+                <div className="px-5 py-2.5 bg-[#F8FAFC] border-b border-black/[0.05] text-xs font-medium text-muted">
                   Recent sessions (Latest 30)
                 </div>
 
-                <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                <div className="divide-y divide-black/[0.05]">
                   {attendanceSummary.recentRecords.map((rec) => (
                     <div
                       key={rec.id}
@@ -314,8 +314,8 @@ export function StudentProfileView({
           </section>
 
           {/* Fee records and payment history */}
-          <section className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] overflow-hidden">
-            <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-3">
+          <section className="bg-surface rounded-[24px] border border-[#E5E9F0] overflow-hidden">
+            <div className="px-5 py-4 border-b border-black/[0.06] flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-light text-ink">
                   Fee Ledger &amp; Payments
@@ -340,7 +340,7 @@ export function StudentProfileView({
               </div>
             ) : (
               <div>
-                <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07]">
+                <div className="grid grid-cols-3 divide-x divide-black/[0.06] border-b border-black/[0.06]">
                   <div className="px-5 py-3.5">
                     <span className="text-xs text-muted">Total Paid</span>
                     <span className="font-heading text-base sm:text-xl font-bold text-ink mt-0.5 block tabular-nums truncate">
@@ -361,11 +361,11 @@ export function StudentProfileView({
                   </div>
                 </div>
 
-                <div className="px-5 py-2.5 bg-subtle/70 border-b border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-muted">
+                <div className="px-5 py-2.5 bg-[#F8FAFC] border-b border-black/[0.05] text-xs font-medium text-muted">
                   Monthly billing records
                 </div>
 
-                <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                <div className="divide-y divide-black/[0.05]">
                   {feeHistory.records.map((rec) => {
                     const netDue = Math.max(0, rec.amount_due - rec.discount);
                     const balance = Math.max(0, netDue - rec.amount_paid);
@@ -409,11 +409,11 @@ export function StudentProfileView({
 
                 {feeHistory.transactions.length > 0 && (
                   <>
-                    <div className="px-5 py-2.5 bg-subtle/70 border-y border-black/[0.05] dark:border-white/[0.06] text-xs font-medium text-muted tabular-nums">
+                    <div className="px-5 py-2.5 bg-[#F8FAFC] border-y border-black/[0.05] text-xs font-medium text-muted tabular-nums">
                       Payment receipts ({feeHistory.transactions.length})
                     </div>
 
-                    <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                    <div className="divide-y divide-black/[0.05]">
                       {feeHistory.transactions.map((tx) => {
                         const parentRecord = feeHistory.records.find((r) => r.id === tx.fee_record_id);
                         const txMonth = parentRecord?.month || tx.payment_date.slice(0, 7);
@@ -460,7 +460,7 @@ export function StudentProfileView({
                                     teacherName: profile?.fullName || "Tuition Teacher",
                                   })
                                 }
-                                className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors flex items-center gap-1 cursor-pointer"
+                                className="h-7 px-2.5 rounded-lg border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors flex items-center gap-1 cursor-pointer"
                               >
                                 <Receipt className="w-3 h-3 text-muted" />
                                 <span>Receipt</span>
@@ -479,7 +479,7 @@ export function StudentProfileView({
 
         {/* Parent contact and enrolled batches sidebar */}
         <aside className="lg:col-span-1">
-          <div className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden">
+          <div className="bg-surface rounded-[24px] border border-[#E5E9F0] divide-y divide-black/[0.06] overflow-hidden">
             <div className="p-5 flex flex-col gap-3">
               <span className="text-xs font-semibold text-ink">
                 Parent &amp; Contact
@@ -507,7 +507,7 @@ export function StudentProfileView({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 h-9 w-full flex items-center justify-center gap-2 rounded-xl bg-subtle/70 hover:bg-subtle border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold text-ink transition-colors cursor-pointer"
+                    className="mt-1 h-9 w-full flex items-center justify-center gap-2 rounded-xl bg-[#F8FAFC] hover:bg-subtle border border-black/[0.08] text-xs font-semibold text-ink transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-muted" />
                     <span>Chat on WhatsApp</span>
@@ -531,7 +531,7 @@ export function StudentProfileView({
                   Not enrolled in any batches.
                 </div>
               ) : (
-                <div className="flex flex-col divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                <div className="flex flex-col divide-y divide-black/[0.05]">
                   {student.enrollments.map((enr) => {
                     const fee =
                       enr.custom_fee !== null && enr.custom_fee !== undefined
@@ -593,9 +593,9 @@ export function StudentProfileView({
               )}
             </div>
 
-            <div className="p-5 flex flex-col gap-2 bg-subtle/70">
+            <div className="p-5 flex flex-col gap-2 bg-[#F8FAFC]">
               {deleteError && (
-                <div className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-xs text-red-600 dark:text-red-400">
+                <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600">
                   {deleteError}
                 </div>
               )}
@@ -615,7 +615,7 @@ export function StudentProfileView({
                     <button
                       type="button"
                       onClick={() => setShowDeleteConfirm(false)}
-                      className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted transition-colors cursor-pointer"
+                      className="h-7 px-2.5 rounded-lg border border-black/[0.08] bg-surface text-xs font-medium text-muted transition-colors cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -632,7 +632,7 @@ export function StudentProfileView({
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(true)}
-                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:border-red-500/40 text-muted hover:text-red-600 dark:hover:text-red-400 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1"
+                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] bg-surface hover:border-red-500/40 text-muted hover:text-red-600 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>Delete</span>

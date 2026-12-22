@@ -183,13 +183,13 @@ export function StudentModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 bg-black/45 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
-        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div>
             <h2 className="font-heading text-lg text-ink font-light tracking-tight">
               {isEditing ? "Edit student" : "Add student"}
@@ -210,7 +210,7 @@ export function StudentModal({
         <form onSubmit={handleSave} className="overflow-y-auto flex flex-col">
           <div className="p-6 flex flex-col gap-5">
             {errorMessage && (
-              <div className="bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/40 px-3.5 py-2.5 rounded-xl text-xs font-medium">
+              <div className="bg-red-50 text-red-700 border border-red-200 px-3.5 py-2.5 rounded-xl text-xs font-medium">
                 {errorMessage}
               </div>
             )}
@@ -226,7 +226,7 @@ export function StudentModal({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Aryan Patel"
-                className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
               />
             </div>
 
@@ -241,7 +241,7 @@ export function StudentModal({
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
                   placeholder="e.g. Class 10"
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
 
@@ -255,7 +255,7 @@ export function StudentModal({
                   required
                   value={joinedDate}
                   onChange={(e) => setJoinedDate(e.target.value)}
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
             </div>
@@ -271,7 +271,7 @@ export function StudentModal({
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
                   placeholder="e.g. Sanjay Patel"
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export function StudentModal({
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
                   placeholder="e.g. 9876543210"
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors tabular-nums"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors tabular-nums"
                 />
               </div>
             </div>
@@ -300,7 +300,7 @@ export function StudentModal({
                   No batches created yet. Create a batch first from the Batches page.
                 </p>
               ) : (
-                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.1] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden bg-subtle/70">
+                <div className="rounded-xl border border-black/[0.08] divide-y divide-black/[0.06] overflow-hidden bg-[#F8FAFC]">
                   {availableBatches.map((batch) => {
                     const state = enrollmentsState[batch.id] || {
                       selected: false,
@@ -318,7 +318,7 @@ export function StudentModal({
                             type="checkbox"
                             checked={state.selected}
                             onChange={() => toggleBatch(batch.id)}
-                            className="w-4 h-4 rounded accent-[#157046] dark:accent-[#28A76B] cursor-pointer shrink-0"
+                            className="w-4 h-4 rounded accent-[#111315] cursor-pointer shrink-0"
                           />
                           <div className="flex flex-col min-w-0">
                             <span className="text-sm font-medium text-ink truncate">
@@ -348,7 +348,7 @@ export function StudentModal({
                                 onChange={(e) =>
                                   handleCustomFeeChange(batch.id, e.target.value)
                                 }
-                                className="w-24 h-8 bg-subtle/70 text-ink text-xs font-medium tabular-nums pl-6 pr-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.12] focus:outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
+                                className="w-24 h-8 bg-[#F8FAFC] text-ink text-xs font-medium tabular-nums pl-6 pr-2.5 rounded-lg border border-black/[0.08] focus:outline-none focus:border-black/[0.25]"
                               />
                             </div>
                           </div>
@@ -370,12 +370,12 @@ export function StudentModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Sibling discount applied, prefers evening slot"
-                className="w-full bg-subtle/70 text-ink text-sm py-2.5 px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] resize-none transition-colors"
+                className="w-full bg-[#F8FAFC] text-ink text-sm py-2.5 px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] resize-none transition-colors"
               />
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-[#FAFAF9] dark:bg-[#141414] border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="px-6 py-4 bg-[#FAFAF9] border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">
             {isEditing ? (
               showDeleteConfirm ? (
                 <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -390,7 +390,7 @@ export function StudentModal({
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(false)}
-                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-3 rounded-xl border border-black/[0.08] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -399,7 +399,7 @@ export function StudentModal({
                 <button
                   type="button"
                   onClick={() => setShowDeleteConfirm(true)}
-                  className="text-xs font-medium text-red-600 dark:text-red-400 hover:underline cursor-pointer"
+                  className="text-xs font-medium text-red-600 hover:underline cursor-pointer"
                 >
                   Delete student
                 </button>
@@ -412,14 +412,14 @@ export function StudentModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-4 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex-1 sm:flex-initial h-9 bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="flex-1 sm:flex-initial h-9 bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : isEditing ? "Save changes" : "Add student"}
               </button>

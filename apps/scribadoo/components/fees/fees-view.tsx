@@ -279,8 +279,8 @@ export function FeesView({
           key={entry.student_id}
           className={`bg-surface rounded-2xl border overflow-hidden flex flex-col justify-between transition-colors ${
             isSelected
-              ? "border-[#157046] dark:border-[#28A76B]"
-              : "border-black/[0.07] dark:border-white/[0.08] hover:border-black/[0.15] dark:hover:border-white/[0.15]"
+              ? "border-[#111315]"
+              : "border-[#E5E9F0] hover:border-black/[0.15]"
           }`}
         >
           <div className="p-4 sm:p-5 flex flex-col gap-3">
@@ -331,7 +331,7 @@ export function FeesView({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-t border-black/[0.06] dark:border-white/[0.07] text-xs">
+          <div className="grid grid-cols-3 divide-x divide-black/[0.06] border-t border-black/[0.06] text-xs">
             <div className="px-4 py-3">
               <span className="text-xs text-muted block">Fee Due</span>
               <span className="font-heading font-semibold text-sm text-ink tabular-nums">
@@ -352,12 +352,12 @@ export function FeesView({
             </div>
           </div>
 
-          <div className="px-4 sm:px-5 py-3 bg-subtle/70 border-t border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">
+          <div className="px-4 sm:px-5 py-3 bg-[#F8FAFC] border-t border-black/[0.06] flex items-center justify-between gap-2">
             {entry.balance_remaining > 0 ? (
               <button
                 type="button"
                 onClick={() => setPaymentModalEntry(entry)}
-                className="flex-1 h-8 rounded-lg bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 h-8 rounded-lg bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>Collect fee</span>
@@ -378,7 +378,7 @@ export function FeesView({
                     teacherName,
                   });
                 }}
-                className="flex-1 h-8 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 h-8 rounded-lg border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Receipt className="w-3.5 h-3.5 text-muted" />
                 <span>View receipt</span>
@@ -390,7 +390,7 @@ export function FeesView({
                 href={waReminderLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-8 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
+                className="h-8 px-3 rounded-lg border border-black/[0.08] bg-surface hover:bg-subtle text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
                 title="Send reminder on WhatsApp"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
@@ -417,7 +417,7 @@ export function FeesView({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 bg-surface border border-black/[0.08] dark:border-white/[0.1] rounded-xl p-1 h-9">
+        <div className="flex items-center gap-1 bg-surface border border-black/[0.08] rounded-xl p-1 h-9">
           <button
             type="button"
             onClick={() => handleShiftMonth(-1)}
@@ -445,7 +445,7 @@ export function FeesView({
             <button
               type="button"
               onClick={handleSetCurrentMonth}
-              className="ml-1 px-2.5 h-7 rounded-lg text-xs font-semibold bg-subtle text-ink hover:bg-[#EAEAE6] dark:hover:bg-[#303030] transition-colors cursor-pointer"
+              className="ml-1 px-2.5 h-7 rounded-lg text-xs font-semibold bg-subtle text-ink hover:bg-[#EAEAE6] transition-colors cursor-pointer"
             >
               Current
             </button>
@@ -454,9 +454,9 @@ export function FeesView({
       </div>
 
       {bulkSuccessBanner && (
-        <div className="p-4 rounded-2xl bg-[#157046] dark:bg-[#28A76B] text-white flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="p-4 rounded-2xl bg-[#111315] text-white flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-white/15 dark:bg-black/10 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
               <Check className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
@@ -469,7 +469,7 @@ export function FeesView({
           <button
             type="button"
             onClick={() => setBulkSuccessBanner(null)}
-            className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/10 dark:hover:bg-black/10 opacity-75 cursor-pointer"
+            className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/10 opacity-75 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -478,31 +478,31 @@ export function FeesView({
 
       {/* Donezo financial summary cards */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="emerald-hero-card rounded-[20px] px-5 py-4 text-white shadow-md shadow-[#157046]/15">
+        <div className="bg-[#16181B] rounded-[24px] px-5 py-4 text-white">
           <div className="text-xs font-medium text-white/85 truncate">
             Collected ({formatMonthDisplay(selectedMonth)})
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 tabular-nums truncate">
             ₹{Number(initialSummary.totalCollected || 0).toLocaleString("en-IN")}
           </div>
-          <div className="text-xs text-emerald-100/85 mt-1 tabular-nums">
+          <div className="text-xs text-white/75 mt-1 tabular-nums">
             {initialSummary.paidCount} of {initialSummary.totalStudents} students cleared
           </div>
         </div>
 
-        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] px-5 py-4">
+        <div className="bg-surface border border-[#E5E9F0] rounded-[24px] px-5 py-4">
           <div className="text-xs font-medium text-muted">
             Pending Dues
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-1.5 tabular-nums truncate">
             ₹{Number(initialSummary.totalPending || 0).toLocaleString("en-IN")}
           </div>
-          <div className="text-xs text-[#157046] dark:text-[#63D699] mt-1 tabular-nums">
+          <div className="text-xs text-[#3552F2] mt-1 tabular-nums">
             {initialSummary.pendingCount + initialSummary.partiallyPaidCount} students with dues
           </div>
         </div>
 
-        <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] px-5 py-4">
+        <div className="bg-surface border border-[#E5E9F0] rounded-[24px] px-5 py-4">
           <div className="text-xs font-medium text-muted">
             Total Billed
           </div>
@@ -525,13 +525,13 @@ export function FeesView({
         />
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 flex-wrap">
-          <div className="flex items-center p-1 rounded-xl bg-surface border border-black/[0.08] dark:border-white/[0.1] h-9 w-full sm:w-auto shrink-0">
+          <div className="flex items-center p-1 rounded-xl bg-surface border border-black/[0.08] h-9 w-full sm:w-auto shrink-0">
             <button
               type="button"
               onClick={() => setFilterStatus("all")}
               className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                 filterStatus === "all"
-                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  ? "bg-[#111315] text-white font-semibold"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -542,7 +542,7 @@ export function FeesView({
               onClick={() => setFilterStatus("pending")}
               className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                 filterStatus === "pending"
-                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  ? "bg-[#111315] text-white font-semibold"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -553,7 +553,7 @@ export function FeesView({
               onClick={() => setFilterStatus("paid")}
               className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                 filterStatus === "paid"
-                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  ? "bg-[#111315] text-white font-semibold"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -565,7 +565,7 @@ export function FeesView({
                 onClick={() => setFilterStatus("partially_paid")}
                 className={`flex-1 sm:flex-initial h-7 px-2.5 sm:px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-center tabular-nums ${
                   filterStatus === "partially_paid"
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                    ? "bg-[#111315] text-white font-semibold"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -626,11 +626,11 @@ export function FeesView({
 
       {isPending ? (
         <div className="p-16 flex flex-col items-center justify-center gap-3">
-          <div className="w-6 h-6 border-2 border-black/20 dark:border-white/20 border-t-black dark:border-t-white rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" />
           <span className="text-xs text-muted">Loading fee cycle...</span>
         </div>
       ) : filteredEntries.length === 0 ? (
-        <div className="p-12 text-center flex flex-col items-center justify-center gap-3 bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08]">
+        <div className="p-12 text-center flex flex-col items-center justify-center gap-3 bg-surface rounded-[24px] border border-[#E5E9F0]">
           <CreditCard className="w-7 h-7 text-muted" />
           <h3 className="text-sm font-light text-ink">
             No student fee records found
@@ -651,11 +651,11 @@ export function FeesView({
           {/* Fee table (desktop) */}
           <div className="hidden lg:block">
             {viewMode === "table" ? (
-              <div className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden">
+              <div className="bg-surface border border-[#E5E9F0] rounded-[24px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70 text-muted font-medium">
+                      <tr className="border-b border-black/[0.06] bg-[#F8FAFC] text-muted font-medium">
                         <th className="py-3 px-4 w-10 text-center">
                           <button
                             type="button"
@@ -667,8 +667,8 @@ export function FeesView({
                             {allPendingSelected ? (
                               <CheckSquare className="w-4 h-4 text-ink" />
                             ) : isIndeterminate ? (
-                              <div className="w-4 h-4 rounded border border-[#157046]/50 dark:border-[#28A76B]/60 flex items-center justify-center">
-                                <div className="w-2 h-0.5 bg-[#157046] dark:bg-[#28A76B]" />
+                              <div className="w-4 h-4 rounded border border-[#111315]/50 flex items-center justify-center">
+                                <div className="w-2 h-0.5 bg-[#111315]" />
                               </div>
                             ) : (
                               <Square className="w-4 h-4 text-muted" />
@@ -684,7 +684,7 @@ export function FeesView({
                         <th className="py-3 px-5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                    <tbody className="divide-y divide-black/[0.05]">
                       {filteredEntries.map((entry) => {
                         const isSelected = selectedStudentIds.has(entry.student_id);
 
@@ -703,7 +703,7 @@ export function FeesView({
                             key={entry.student_id}
                             className={`transition-colors ${
                               isSelected
-                                ? "bg-[#E7F5ED]/70 dark:bg-[#173626]/60"
+                                ? "bg-[#EEF2FF]"
                                 : "hover:bg-subtle/60"
                             }`}
                           >
@@ -783,7 +783,7 @@ export function FeesView({
                                   <button
                                     type="button"
                                     onClick={() => setPaymentModalEntry(entry)}
-                                    className="h-7 px-3 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-[#157046] hover:text-white dark:hover:bg-[#28A76B] text-ink text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
+                                    className="h-7 px-3 rounded-full border border-black/[0.08] bg-surface hover:bg-[#111315] hover:text-white text-ink text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
                                   >
                                     <CreditCard className="w-3 h-3" />
                                     <span>Collect</span>
@@ -804,7 +804,7 @@ export function FeesView({
                                         teacherName,
                                       });
                                     }}
-                                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
+                                    className="h-7 px-2.5 rounded-lg border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0"
                                   >
                                     <Receipt className="w-3 h-3 text-muted" />
                                     <span>Receipt</span>
@@ -816,7 +816,7 @@ export function FeesView({
                                     href={waReminderLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="h-7 px-2 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
+                                    className="h-7 px-2 rounded-lg border border-black/[0.08] bg-surface hover:bg-subtle text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1"
                                     title="Send reminder on WhatsApp"
                                   >
                                     <MessageCircle className="w-3 h-3" />
@@ -844,9 +844,9 @@ export function FeesView({
       {/* Bulk action bar */}
       {selectedStudentIds.size > 0 && (
         <div className="fixed bottom-20 md:bottom-6 inset-x-0 mx-auto max-w-xl z-40 px-3 sm:px-4 animate-in fade-in slide-in-from-bottom-5 duration-200">
-          <div className="bg-[#157046] dark:bg-[#28A76B] text-white rounded-2xl shadow-2xl p-2.5 px-3.5 sm:p-3 sm:px-5 flex items-center justify-between gap-3 border border-white/10 dark:border-black/10">
+          <div className="bg-[#111315] text-white rounded-2xl shadow-2xl p-2.5 px-3.5 sm:p-3 sm:px-5 flex items-center justify-between gap-3 border border-white/10">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-white/15 dark:bg-black/10 hidden sm:flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-white/15 hidden sm:flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4" />
               </div>
               <div className="flex flex-col min-w-0">
@@ -863,7 +863,7 @@ export function FeesView({
               <button
                 type="button"
                 onClick={clearSelection}
-                className="h-8 px-2.5 sm:px-3 rounded-xl text-xs font-medium opacity-75 hover:opacity-100 hover:bg-white/10 dark:hover:bg-black/10 transition-colors cursor-pointer"
+                className="h-8 px-2.5 sm:px-3 rounded-xl text-xs font-medium opacity-75 hover:opacity-100 hover:bg-white/10 transition-colors cursor-pointer"
               >
                 Clear
               </button>
@@ -871,7 +871,7 @@ export function FeesView({
                 type="button"
                 onClick={() => setIsBulkModalOpen(true)}
                 disabled={totalSelectedDue <= 0}
-                className="h-8 px-4 rounded-full bg-white text-[#115E3A] text-xs font-semibold hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 whitespace-nowrap tabular-nums"
+                className="h-8 px-4 rounded-full bg-white text-[#111315] text-xs font-semibold hover:bg-[#F1F4F8] transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 whitespace-nowrap tabular-nums"
               >
                 <CreditCard className="w-3.5 h-3.5 shrink-0" />
                 <span className="sm:hidden">Collect all</span>

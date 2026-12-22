@@ -263,8 +263,8 @@ export function AttendanceView({
         key={entry.student_id}
         className={`p-4 rounded-2xl border transition-colors flex flex-col justify-between gap-3 ${
           isAbsent
-            ? "bg-subtle/70 border-black/[0.06] dark:border-white/[0.07]"
-            : "bg-surface border-black/[0.07] dark:border-white/[0.08]"
+            ? "bg-[#F8FAFC] border-black/[0.06]"
+            : "bg-surface border-[#E5E9F0]"
         }`}
       >
         <div className="flex items-center justify-between gap-2.5">
@@ -284,13 +284,13 @@ export function AttendanceView({
 
           <div className="flex items-center gap-1.5 shrink-0">
             {isHoliday && <StatusBadge status="holiday" />}
-            <div className="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-black/[0.06] dark:border-white/[0.08] shrink-0">
+            <div className="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-black/[0.06] shrink-0">
               <button
                 type="button"
                 onClick={() => handleSetStatus(entry.student_id, "present")}
                 className={`h-8 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   isPresent
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
+                    ? "bg-[#111315] text-white"
                     : "text-muted hover:text-ink"
                 }`}
                 title="Mark Present"
@@ -302,7 +302,7 @@ export function AttendanceView({
                 onClick={() => handleSetStatus(entry.student_id, "absent")}
                 className={`h-8 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   isAbsent
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
+                    ? "bg-[#111315] text-white"
                     : "text-muted hover:text-ink"
                 }`}
                 title="Mark Absent"
@@ -314,7 +314,7 @@ export function AttendanceView({
                 onClick={() => handleSetStatus(entry.student_id, "late")}
                 className={`h-8 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                   isLate
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white"
+                    ? "bg-[#111315] text-white"
                     : "text-muted hover:text-ink"
                 }`}
                 title="Mark Late"
@@ -330,7 +330,7 @@ export function AttendanceView({
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-ink text-xs font-medium transition-colors cursor-pointer"
+            className="flex items-center justify-center gap-1.5 h-8 px-3 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle text-ink text-xs font-medium transition-colors cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5 text-muted" />
             <span>Notify {entry.parent_name ? entry.parent_name.split(" ")[0] : "Parent"} on WhatsApp</span>
@@ -338,13 +338,13 @@ export function AttendanceView({
         )}
 
         {isEditingThisNote ? (
-          <div className="pt-2 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center gap-1.5 w-full">
+          <div className="pt-2 border-t border-black/[0.05] flex items-center gap-1.5 w-full">
             <input
               type="text"
               placeholder="Note (e.g. Arrived 15m late)"
               value={entry.note || ""}
               onChange={(e) => handleUpdateNote(entry.student_id, e.target.value)}
-              className="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-subtle/70 border border-black/[0.1] dark:border-white/[0.15] outline-none text-ink"
+              className="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-black/[0.1] outline-none text-ink"
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === "Escape") {
@@ -355,14 +355,14 @@ export function AttendanceView({
             <button
               type="button"
               onClick={() => setEditingNoteStudentId(null)}
-              className="px-2.5 py-1.5 text-xs rounded-lg bg-[#157046] dark:bg-[#28A76B] text-white font-semibold cursor-pointer"
+              className="px-2.5 py-1.5 text-xs rounded-lg bg-[#111315] text-white font-semibold cursor-pointer"
             >
               Done
             </button>
           </div>
         ) : entry.note ? (
           <div
-            className="pt-2 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between gap-2 cursor-pointer"
+            className="pt-2 border-t border-black/[0.05] flex items-center justify-between gap-2 cursor-pointer"
             onClick={() => setEditingNoteStudentId(entry.student_id)}
           >
             <span className="text-xs text-muted italic truncate">
@@ -373,7 +373,7 @@ export function AttendanceView({
             </span>
           </div>
         ) : (
-          <div className="pt-2 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-end">
+          <div className="pt-2 border-t border-black/[0.05] flex items-center justify-end">
             <button
               type="button"
               onClick={() => setEditingNoteStudentId(entry.student_id)}
@@ -401,7 +401,7 @@ export function AttendanceView({
               {isRecorded && !hasUnsavedChanges ? (
                 <StatusBadge status="recorded" />
               ) : hasUnsavedChanges ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium border border-black/[0.12] dark:border-white/[0.15] text-ink">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium border border-black/[0.12] text-ink">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
                   <span>Unsaved</span>
                 </span>
@@ -416,7 +416,7 @@ export function AttendanceView({
         </div>
 
         <div className="flex items-center gap-2 flex-wrap self-stretch sm:self-auto">
-          <div className="flex items-center gap-1 bg-surface border border-black/[0.08] dark:border-white/[0.1] rounded-xl p-1 h-9">
+          <div className="flex items-center gap-1 bg-surface border border-black/[0.08] rounded-xl p-1 h-9">
             <button
               type="button"
               onClick={() => handleShiftDate(-1)}
@@ -444,7 +444,7 @@ export function AttendanceView({
               <button
                 type="button"
                 onClick={handleSetToday}
-                className="ml-1 px-2.5 h-7 rounded-lg text-xs font-semibold bg-subtle text-ink hover:bg-[#EAEAE6] dark:hover:bg-[#303030] transition-colors cursor-pointer"
+                className="ml-1 px-2.5 h-7 rounded-lg text-xs font-semibold bg-subtle text-ink hover:bg-[#EAEAE6] transition-colors cursor-pointer"
               >
                 Today
               </button>
@@ -457,8 +457,8 @@ export function AttendanceView({
             disabled={isSaving || entries.length === 0}
             className={`h-9 px-4 rounded-xl text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shrink-0 ${
               hasUnsavedChanges || !isRecorded
-                ? "bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white"
-                : "bg-surface text-ink border border-black/[0.08] dark:border-white/[0.1] hover:bg-subtle"
+                ? "bg-[#111315] hover:bg-[#24292F] text-white"
+                : "bg-surface text-ink border border-black/[0.08] hover:bg-subtle"
             }`}
           >
             {isSaving ? (
@@ -502,8 +502,8 @@ export function AttendanceView({
                 onClick={() => handleSelectBatch(batch.id)}
                 className={`h-9 px-3.5 rounded-xl text-xs flex items-center gap-2 shrink-0 transition-colors border cursor-pointer ${
                   isSelected
-                    ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent font-semibold"
-                    : "bg-surface text-muted hover:text-ink border-black/[0.08] dark:border-white/[0.1]"
+                    ? "bg-[#111315] text-white border-transparent font-semibold"
+                    : "bg-surface text-muted hover:text-ink border-black/[0.08]"
                 }`}
               >
                 {isScheduledToday && (
@@ -511,7 +511,7 @@ export function AttendanceView({
                     className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                       isSelected
                         ? "bg-white"
-                        : "bg-[#157046] dark:bg-[#28A76B]"
+                        : "bg-[#111315]"
                     }`}
                   />
                 )}
@@ -523,7 +523,7 @@ export function AttendanceView({
       )}
 
       {initialBatches.length === 0 ? (
-        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08]">
+        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[24px] border border-[#E5E9F0]">
           <div className="w-11 h-11 rounded-2xl bg-subtle text-muted flex items-center justify-center">
             <Users className="w-5 h-5" />
           </div>
@@ -538,13 +538,13 @@ export function AttendanceView({
         </div>
       ) : isPending ? (
         <div className="p-16 flex flex-col items-center justify-center gap-3">
-          <div className="w-6 h-6 border-2 border-black/20 dark:border-white/20 border-t-black dark:border-t-white rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" />
           <span className="text-xs text-muted">
             Loading roster...
           </span>
         </div>
       ) : entries.length === 0 ? (
-        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08]">
+        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[24px] border border-[#E5E9F0]">
           <div className="w-11 h-11 rounded-2xl bg-subtle text-muted flex items-center justify-center">
             <Users className="w-5 h-5" />
           </div>
@@ -560,7 +560,7 @@ export function AttendanceView({
       ) : (
         <div className="flex flex-col gap-5">
           {/* Unified attendance summary strip */}
-          <section className="bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] grid grid-cols-4 divide-x divide-black/[0.06] dark:divide-white/[0.07]">
+          <section className="bg-surface border border-[#E5E9F0] rounded-[24px] grid grid-cols-4 divide-x divide-black/[0.06]">
             <div className="px-4 sm:px-5 py-3.5">
               <div className="text-xs font-medium text-muted">
                 Present
@@ -608,14 +608,14 @@ export function AttendanceView({
               <button
                 type="button"
                 onClick={() => handleMarkAll("present")}
-                className="h-9 px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer"
+                className="h-9 px-3 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer"
               >
                 All present
               </button>
               <button
                 type="button"
                 onClick={() => handleMarkAll("holiday")}
-                className="h-9 px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+                className="h-9 px-3 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
               >
                 Mark holiday
               </button>
@@ -639,18 +639,18 @@ export function AttendanceView({
               </div>
 
               {/* Attendance table (desktop) */}
-              <div className="hidden sm:block bg-surface border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden">
+              <div className="hidden sm:block bg-surface border border-[#E5E9F0] rounded-[24px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70 text-muted font-medium">
+                      <tr className="border-b border-black/[0.06] bg-[#F8FAFC] text-muted font-medium">
                         <th className="py-3 px-5">Student</th>
                         <th className="py-3 px-4">Grade &amp; Parent</th>
                         <th className="py-3 px-4 text-center">Status</th>
                         <th className="py-3 px-5 text-right">Note / Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                    <tbody className="divide-y divide-black/[0.05]">
                       {filteredEntries.map((entry) => {
                         const isPresent = entry.status === "present";
                         const isAbsent = entry.status === "absent";
@@ -704,13 +704,13 @@ export function AttendanceView({
                             <td className="py-3.5 px-4 text-center">
                               <div className="inline-flex items-center gap-2">
                                 {isHoliday && <StatusBadge status="holiday" />}
-                                <div className="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-black/[0.06] dark:border-white/[0.08]">
+                                <div className="inline-flex items-center p-0.5 rounded-lg bg-subtle border border-black/[0.06]">
                                   <button
                                     type="button"
                                     onClick={() => handleSetStatus(entry.student_id, "present")}
                                     className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                                       isPresent
-                                        ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                                        ? "bg-[#111315] text-white font-semibold"
                                         : "text-muted hover:text-ink"
                                     }`}
                                   >
@@ -721,7 +721,7 @@ export function AttendanceView({
                                     onClick={() => handleSetStatus(entry.student_id, "absent")}
                                     className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                                       isAbsent
-                                        ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                                        ? "bg-[#111315] text-white font-semibold"
                                         : "text-muted hover:text-ink"
                                     }`}
                                   >
@@ -732,7 +732,7 @@ export function AttendanceView({
                                     onClick={() => handleSetStatus(entry.student_id, "late")}
                                     className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                                       isLate
-                                        ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                                        ? "bg-[#111315] text-white font-semibold"
                                         : "text-muted hover:text-ink"
                                     }`}
                                   >
@@ -749,7 +749,7 @@ export function AttendanceView({
                                     href={waLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-ink text-xs font-medium transition-colors"
+                                    className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-black/[0.08] bg-surface hover:bg-subtle text-ink text-xs font-medium transition-colors"
                                     title="Send WhatsApp notice to parent"
                                   >
                                     <MessageCircle className="w-3 h-3 text-muted" />
@@ -764,7 +764,7 @@ export function AttendanceView({
                                       placeholder="Add note..."
                                       value={entry.note || ""}
                                       onChange={(e) => handleUpdateNote(entry.student_id, e.target.value)}
-                                      className="w-36 px-2.5 py-1 text-xs rounded-lg bg-subtle/70 border border-black/[0.12] dark:border-white/[0.15] outline-none text-ink"
+                                      className="w-36 px-2.5 py-1 text-xs rounded-lg bg-[#F8FAFC] border border-black/[0.12] outline-none text-ink"
                                       autoFocus
                                       onKeyDown={(e) => {
                                         if (e.key === "Enter" || e.key === "Escape") {
@@ -775,7 +775,7 @@ export function AttendanceView({
                                     <button
                                       type="button"
                                       onClick={() => setEditingNoteStudentId(null)}
-                                      className="px-2.5 py-1 text-xs rounded-lg bg-[#157046] dark:bg-[#28A76B] text-white font-semibold cursor-pointer"
+                                      className="px-2.5 py-1 text-xs rounded-lg bg-[#111315] text-white font-semibold cursor-pointer"
                                     >
                                       OK
                                     </button>
@@ -812,7 +812,7 @@ export function AttendanceView({
 
           {/* Floating save action */}
           {hasUnsavedChanges && (
-            <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#157046] dark:bg-[#28A76B] text-white border border-black/10 dark:border-white/10 rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom-2">
+            <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#111315] text-white border border-black/10 rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom-2">
               <div className="flex items-center gap-2 text-xs font-medium">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                 <span>Unsaved changes</span>
@@ -830,7 +830,7 @@ export function AttendanceView({
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="h-7 px-3.5 rounded-full bg-white text-[#115E3A] text-xs font-semibold hover:bg-emerald-50 transition-colors cursor-pointer disabled:opacity-50"
+                  className="h-7 px-3.5 rounded-full bg-white text-[#111315] text-xs font-semibold hover:bg-[#F1F4F8] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isSaving ? "Saving..." : "Save changes"}
                 </button>

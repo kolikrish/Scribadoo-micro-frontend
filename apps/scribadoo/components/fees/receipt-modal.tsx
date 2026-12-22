@@ -70,14 +70,14 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 dark:bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-md bg-surface rounded-2xl border border-black/[0.08] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div>
             <h2 className="font-heading text-lg font-light tracking-tight text-ink">
               Payment Receipt
@@ -96,8 +96,8 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
         </div>
 
         {/* Clean editorial voucher surface */}
-        <div className="px-6 py-6 bg-subtle/70 flex flex-col">
-          <div className="pb-5 border-b border-black/[0.08] dark:border-white/[0.08] flex items-baseline justify-between gap-4">
+        <div className="px-6 py-6 bg-[#F8FAFC] flex flex-col">
+          <div className="pb-5 border-b border-black/[0.08] flex items-baseline justify-between gap-4">
             <div>
               <span className="text-xs text-muted block">
                 Amount Received
@@ -106,13 +106,13 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
                 ₹{Number(receiptData.amount).toLocaleString("en-IN")}
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#157046] dark:bg-[#28A76B] text-white text-xs font-semibold shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#111315] text-white text-xs font-semibold shrink-0">
               <Check className="w-3 h-3" />
               <span>Confirmed</span>
             </span>
           </div>
 
-          <dl className="divide-y divide-black/[0.05] dark:divide-white/[0.06] text-xs">
+          <dl className="divide-y divide-black/[0.05] text-xs">
             <div className="py-3 flex items-center justify-between gap-4">
               <dt className="text-muted">Student</dt>
               <dd className="font-semibold text-ink text-right">
@@ -154,11 +154,11 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
           </dl>
         </div>
 
-        <div className="px-6 py-4 bg-surface border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center gap-2">
+        <div className="px-6 py-4 bg-surface border-t border-black/[0.06] flex flex-col sm:flex-row items-center gap-2">
           <button
             type="button"
             onClick={handleCopy}
-            className="w-full sm:flex-1 h-9 px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full sm:flex-1 h-9 px-3 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
           >
             {copied ? (
               <>
@@ -178,7 +178,7 @@ Teacher: ${receiptData.teacherName || "Tuition Teacher"}`;
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:flex-1 h-9 px-4 rounded-xl bg-[#157046] dark:bg-[#28A76B] text-white text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-white transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+              className="w-full sm:flex-1 h-9 px-4 rounded-xl bg-[#111315] text-white text-xs font-semibold hover:bg-[#27272A] transition-colors cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Share on WhatsApp</span>

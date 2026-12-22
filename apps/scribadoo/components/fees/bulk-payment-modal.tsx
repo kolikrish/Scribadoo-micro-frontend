@@ -92,14 +92,14 @@ export function BulkPaymentModal({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 dark:bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div>
             <h2 className="font-heading text-lg font-light tracking-tight text-ink">
               Bulk Fee Collection
@@ -117,7 +117,7 @@ export function BulkPaymentModal({
           </button>
         </div>
 
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70 flex items-baseline justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] bg-[#F8FAFC] flex items-baseline justify-between">
           <div>
             <span className="text-xs text-muted block">
               Total collection amount
@@ -134,7 +134,7 @@ export function BulkPaymentModal({
         <form onSubmit={handleSubmit} className="overflow-y-auto flex flex-col">
           <div className="p-6 flex flex-col gap-5">
             {errorMessage && (
-              <div className="px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-xs text-red-700 dark:text-red-300 font-medium">
+              <div className="px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
                 {errorMessage}
               </div>
             )}
@@ -143,7 +143,7 @@ export function BulkPaymentModal({
               <span className="text-xs font-semibold text-ink">
                 Students included
               </span>
-              <div className="border border-black/[0.08] dark:border-white/[0.08] rounded-xl max-h-36 overflow-y-auto divide-y divide-black/[0.05] dark:divide-white/[0.06] bg-subtle/70">
+              <div className="border border-black/[0.08] rounded-xl max-h-36 overflow-y-auto divide-y divide-black/[0.05] bg-[#F8FAFC]">
                 {selectedEntries.map((e) => (
                   <div key={e.student_id} className="px-3.5 py-2.5 flex items-center justify-between text-xs">
                     <div className="flex flex-col min-w-0 pr-3">
@@ -177,8 +177,8 @@ export function BulkPaymentModal({
                       onClick={() => setPaymentMethod(m.id)}
                       className={`h-10 px-3 rounded-xl border flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent font-semibold"
-                          : "bg-subtle/70 border-black/[0.08] dark:border-white/[0.08] text-muted hover:text-ink"
+                          ? "bg-[#111315] text-white border-transparent font-semibold"
+                          : "bg-[#F8FAFC] border-black/[0.08] text-muted hover:text-ink"
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -198,7 +198,7 @@ export function BulkPaymentModal({
                   type="date"
                   value={paymentDate}
                   onChange={(e) => setPaymentDate(e.target.value)}
-                  className="w-full h-10 px-3 bg-subtle/70 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs text-ink outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
+                  className="w-full h-10 px-3 bg-[#F8FAFC] border border-black/[0.08] rounded-xl text-xs text-ink outline-none focus:border-black/[0.25]"
                   required
                 />
               </div>
@@ -212,25 +212,25 @@ export function BulkPaymentModal({
                   placeholder="e.g. November cash collected"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full h-10 px-3 bg-subtle/70 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs text-ink placeholder-faint outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
+                  className="w-full h-10 px-3 bg-[#F8FAFC] border border-black/[0.08] rounded-xl text-xs text-ink placeholder-faint outline-none focus:border-black/[0.25]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-[#FAFAF9] dark:bg-[#141414] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-end gap-2">
+          <div className="px-6 py-4 bg-[#FAFAF9] border-t border-black/[0.06] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="h-9 px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer disabled:opacity-50"
+              className="h-9 px-4 rounded-xl border border-black/[0.08] bg-surface text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting || totalOutstanding <= 0}
-              className="h-9 px-5 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 tabular-nums"
+              className="h-9 px-5 rounded-xl bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5 tabular-nums"
             >
               <Check className="w-3.5 h-3.5" />
               <span>

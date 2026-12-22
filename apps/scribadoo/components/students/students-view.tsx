@@ -193,7 +193,7 @@ export function StudentsView({
         <div
           key={student.id}
           onClick={() => router.push(`/students/${student.id}`)}
-          className="bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] hover:border-black/[0.15] dark:hover:border-white/[0.16] transition-colors cursor-pointer group overflow-hidden flex flex-col justify-between"
+          className="bg-surface rounded-[24px] border border-[#E5E9F0] hover:border-black/[0.15] transition-colors cursor-pointer group overflow-hidden flex flex-col justify-between"
         >
           <div className="p-4 sm:p-5 flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -230,7 +230,7 @@ export function StudentsView({
             </div>
           </div>
 
-          <div className="px-4 sm:px-5 py-3 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between gap-2 text-xs">
+          <div className="px-4 sm:px-5 py-3 border-t border-black/[0.05] flex items-center justify-between gap-2 text-xs">
             <span className="text-muted tabular-nums">
               {formatPhoneNumber(student.parent_phone)}
             </span>
@@ -241,7 +241,7 @@ export function StudentsView({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-subtle/70 hover:bg-subtle text-ink text-xs font-medium transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-black/[0.08] bg-[#F8FAFC] hover:bg-subtle text-ink text-xs font-medium transition-colors shrink-0"
                 title="Chat on WhatsApp"
               >
                 <MessageCircle className="w-3 h-3 text-muted" />
@@ -250,12 +250,12 @@ export function StudentsView({
             )}
           </div>
 
-          <div className="px-4 sm:px-5 py-2.5 border-t border-black/[0.05] dark:border-white/[0.06] bg-subtle/70 flex items-center gap-1.5 flex-wrap">
+          <div className="px-4 sm:px-5 py-2.5 border-t border-black/[0.05] bg-[#F8FAFC] flex items-center gap-1.5 flex-wrap">
             {student.enrollments && student.enrollments.length > 0 ? (
               student.enrollments.map((enr) => (
                 <span
                   key={enr.batch_id}
-                  className="inline-block px-2 py-0.5 rounded-md bg-surface text-xs font-medium text-ink border border-black/[0.06] dark:border-white/[0.08]"
+                  className="inline-block px-2 py-0.5 rounded-md bg-surface text-xs font-medium text-ink border border-black/[0.06]"
                 >
                   {enr.batch?.name || "Batch"}
                 </span>
@@ -286,7 +286,7 @@ export function StudentsView({
         <button
           type="button"
           onClick={handleOpenNewModal}
-          className="h-10 flex items-center gap-1.5 px-4 sm:px-5 rounded-full emerald-hero-card hover:opacity-95 text-white text-xs font-semibold shadow-sm shadow-[#157046]/20 transition-all cursor-pointer active:scale-[0.98]"
+          className="h-10 flex items-center gap-1.5 px-4 sm:px-5 rounded-full bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold shadow-sm  transition-all cursor-pointer active:scale-[0.98]"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add student</span>
@@ -310,13 +310,13 @@ export function StudentsView({
             allLabel="All batches"
           />
 
-          <div className="flex items-center p-0.5 rounded-xl bg-surface border border-black/[0.08] dark:border-white/[0.1] h-9">
+          <div className="flex items-center p-0.5 rounded-xl bg-surface border border-black/[0.08] h-9">
             <button
               type="button"
               onClick={() => handleToggleArchived(false)}
               className={`h-7 px-3 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 !showArchived
-                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  ? "bg-[#111315] text-white font-semibold"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -327,7 +327,7 @@ export function StudentsView({
               onClick={() => handleToggleArchived(true)}
               className={`h-7 px-3 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 showArchived
-                  ? "bg-[#157046] dark:bg-[#28A76B] text-white font-semibold"
+                  ? "bg-[#111315] text-white font-semibold"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -342,7 +342,7 @@ export function StudentsView({
       </div>
 
       {filteredStudents.length === 0 ? (
-        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[20px] border border-black/[0.07] dark:border-white/[0.08]">
+        <div className="p-12 text-center flex flex-col items-center justify-center gap-4 bg-surface rounded-[24px] border border-[#E5E9F0]">
           <div className="w-11 h-11 rounded-2xl bg-subtle text-muted flex items-center justify-center">
             <UserPlus className="w-5 h-5" />
           </div>
@@ -362,7 +362,7 @@ export function StudentsView({
             <button
               type="button"
               onClick={handleOpenNewModal}
-              className="mt-1 h-9 px-4 rounded-xl bg-[#157046] dark:bg-[#28A76B] text-white text-xs font-semibold hover:bg-[#27272A] dark:hover:bg-white transition-colors cursor-pointer"
+              className="mt-1 h-9 px-4 rounded-xl bg-[#111315] text-white text-xs font-semibold hover:bg-[#27272A] transition-colors cursor-pointer"
             >
               Add your first student
             </button>
@@ -378,11 +378,11 @@ export function StudentsView({
           {/* Student roster table (desktop) */}
           <div className="hidden lg:block">
             {viewMode === "table" ? (
-              <div className="rounded-[20px] border border-black/[0.07] dark:border-white/[0.08] overflow-hidden bg-surface">
+              <div className="rounded-[24px] border border-[#E5E9F0] overflow-hidden bg-surface">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-subtle/70 border-b border-black/[0.06] dark:border-white/[0.07] text-xs font-medium text-muted">
+                      <tr className="bg-[#F8FAFC] border-b border-black/[0.06] text-xs font-medium text-muted">
                         <th className="py-3 px-5">Student</th>
                         <th className="py-3 px-4">Grade</th>
                         <th className="py-3 px-4">Parent &amp; Contact</th>
@@ -391,7 +391,7 @@ export function StudentsView({
                         <th className="py-3 px-5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                    <tbody className="divide-y divide-black/[0.05]">
                       {filteredStudents.map((student) => {
                         const meta = studentMetaMap.get(student.id) || {
                           totalMonthlyFee: 0,
@@ -503,8 +503,8 @@ export function StudentsView({
       )}
 
       {confirmDeleteStudent && (
-        <div className="fixed inset-0 z-50 bg-black/45 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-sm bg-surface rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="w-full max-w-sm bg-surface rounded-2xl overflow-hidden border border-black/[0.08] shadow-2xl">
             <div className="p-6 flex flex-col gap-1.5">
               <h3 className="font-heading text-base font-light text-ink">
                 Delete &ldquo;{confirmDeleteStudent.full_name}&rdquo;?
@@ -514,11 +514,11 @@ export function StudentsView({
               </p>
             </div>
 
-            <div className="px-6 py-4 bg-[#FAFAF9] dark:bg-[#141414] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-end gap-2">
+            <div className="px-6 py-4 bg-[#FAFAF9] border-t border-black/[0.06] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmDeleteStudent(null)}
-                className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+                className="h-9 px-3.5 rounded-xl border border-black/[0.08] bg-surface text-xs font-medium text-muted hover:text-ink transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -565,7 +565,7 @@ export function StudentsView({
                 left: `${Math.max(12, menuAnchor.left)}px`,
               }}
               onClick={(e) => e.stopPropagation()}
-              className="w-36 bg-surface rounded-xl border border-black/[0.08] dark:border-white/[0.12] p-1 z-50 flex flex-col shadow-xl"
+              className="w-36 bg-surface rounded-xl border border-black/[0.08] p-1 z-50 flex flex-col shadow-xl"
             >
               <button
                 type="button"
@@ -586,7 +586,7 @@ export function StudentsView({
                   setMenuAnchor(null);
                   setConfirmDeleteStudent(s);
                 }}
-                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer text-left"
+                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 transition-colors cursor-pointer text-left"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete student</span>

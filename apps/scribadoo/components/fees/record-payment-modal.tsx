@@ -96,14 +96,14 @@ export function RecordPaymentModal({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 dark:bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-md bg-surface rounded-2xl border border-black/[0.08] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div className="flex flex-col min-w-0">
             <h2 className="font-heading text-lg font-light tracking-tight text-ink">
               Record Payment
@@ -122,7 +122,7 @@ export function RecordPaymentModal({
         </div>
 
         {/* Hairline billing breakdown */}
-        <div className="grid grid-cols-2 divide-x divide-black/[0.06] dark:divide-white/[0.07] border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70">
+        <div className="grid grid-cols-2 divide-x divide-black/[0.06] border-b border-black/[0.06] bg-[#F8FAFC]">
           <div className="px-6 py-3.5">
             <span className="text-xs text-muted block">Total Net Due</span>
             <span className="font-heading text-base font-bold text-ink tabular-nums mt-0.5 block">
@@ -140,7 +140,7 @@ export function RecordPaymentModal({
         <form onSubmit={handleSubmit} className="overflow-y-auto flex flex-col">
           <div className="p-6 flex flex-col gap-4">
             {errorMessage && (
-              <div className="px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/40 text-xs font-medium">
+              <div className="px-3.5 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-medium">
                 {errorMessage}
               </div>
             )}
@@ -162,7 +162,7 @@ export function RecordPaymentModal({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="2500"
-                  className="w-full pl-8 pr-4 h-11 bg-subtle/70 text-ink font-heading text-lg font-bold tabular-nums rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full pl-8 pr-4 h-11 bg-[#F8FAFC] text-ink font-heading text-lg font-bold tabular-nums rounded-xl outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
               {entry.balance_remaining > 0 && Number(amount) !== entry.balance_remaining && (
@@ -191,8 +191,8 @@ export function RecordPaymentModal({
                       onClick={() => setPaymentMethod(method.id)}
                       className={`h-10 px-3 rounded-xl text-xs font-medium flex items-center gap-2 border transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent font-semibold"
-                          : "bg-subtle/70 text-muted border-black/[0.08] dark:border-white/[0.08] hover:text-ink"
+                          ? "bg-[#111315] text-white border-transparent font-semibold"
+                          : "bg-[#F8FAFC] text-muted border-black/[0.08] hover:text-ink"
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -212,7 +212,7 @@ export function RecordPaymentModal({
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="w-full px-3.5 h-10 bg-subtle/70 text-ink text-xs font-medium rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full px-3.5 h-10 bg-[#F8FAFC] text-ink text-xs font-medium rounded-xl outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
               />
             </div>
 
@@ -226,24 +226,24 @@ export function RecordPaymentModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. GPay ref #8492 or Received in cash"
-                className="w-full px-3.5 h-10 bg-subtle/70 text-ink text-xs rounded-xl outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full px-3.5 h-10 bg-[#F8FAFC] text-ink text-xs rounded-xl outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
               />
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-[#FAFAF9] dark:bg-[#141414] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-end gap-2">
+          <div className="px-6 py-4 bg-[#FAFAF9] border-t border-black/[0.06] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="h-9 px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
+              className="h-9 px-4 rounded-xl border border-black/[0.08] bg-surface text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="h-9 px-5 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+              className="h-9 px-5 rounded-xl bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{isSubmitting ? "Recording..." : "Save payment"}</span>

@@ -40,13 +40,13 @@ export function QuickCollectModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 dark:bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
-        className="bg-surface border border-black/[0.08] dark:border-white/[0.1] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150"
+        className="bg-surface border border-black/[0.08] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div>
             <h3 className="font-heading text-lg font-light tracking-tight text-ink">
               Quick Fee Collection
@@ -64,7 +64,7 @@ export function QuickCollectModal({
           </button>
         </div>
 
-        <div className="px-4 py-3 border-b border-black/[0.06] dark:border-white/[0.07] bg-subtle/70">
+        <div className="px-4 py-3 border-b border-black/[0.06] bg-[#F8FAFC]">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted" />
             <input
@@ -72,7 +72,7 @@ export function QuickCollectModal({
               placeholder="Search student or parent name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 pl-8.5 pr-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface text-xs text-ink focus:outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
+              className="w-full h-9 pl-8.5 pr-3 rounded-xl border border-black/[0.08] bg-surface text-xs text-ink focus:outline-none focus:border-black/[0.25]"
             />
           </div>
         </div>
@@ -85,7 +85,7 @@ export function QuickCollectModal({
                 : "No matching students found."}
             </div>
           ) : (
-            <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+            <div className="divide-y divide-black/[0.05]">
               {filtered.map((student) => (
                 <button
                   key={student.studentId}
@@ -117,7 +117,7 @@ export function QuickCollectModal({
                         due
                       </div>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-muted group-hover:text-[#157046] dark:group-hover:text-[#63D699] group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-muted group-hover:text-[#3552F2] group-hover:translate-x-0.5 transition-all" />
                   </div>
                 </button>
               ))}

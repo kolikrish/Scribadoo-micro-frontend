@@ -77,13 +77,13 @@ export function BroadcastNoticeModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 dark:bg-black/75 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
-        className="bg-surface border border-black/[0.08] dark:border-white/[0.1] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="bg-surface border border-black/[0.08] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div>
             <h3 className="font-heading text-lg font-light tracking-tight text-ink">
               Broadcast Notice
@@ -116,7 +116,7 @@ export function BroadcastNoticeModal({
                 setSelectedBatchId(e.target.value);
                 setCustomText("");
               }}
-              className="w-full h-10 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-subtle/70 text-xs font-medium text-ink focus:outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25]"
+              className="w-full h-10 px-3.5 rounded-xl border border-black/[0.08] bg-[#F8FAFC] text-xs font-medium text-ink focus:outline-none focus:border-black/[0.25]"
             >
               <option value="all">All Active Batches &amp; Students</option>
               {batches.map((b) => (
@@ -148,8 +148,8 @@ export function BroadcastNoticeModal({
                   }}
                   className={`h-8 px-2.5 rounded-xl text-xs font-medium transition-colors border cursor-pointer ${
                     templateKey === t.key
-                      ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent font-semibold"
-                      : "bg-subtle/70 text-muted border-black/[0.08] dark:border-white/[0.08] hover:text-ink"
+                      ? "bg-[#111315] text-white border-transparent font-semibold"
+                      : "bg-[#F8FAFC] text-muted border-black/[0.08] hover:text-ink"
                   }`}
                 >
                   {t.label}
@@ -166,16 +166,16 @@ export function BroadcastNoticeModal({
               rows={6}
               value={currentMessage}
               onChange={(e) => setCustomText(e.target.value)}
-              className="w-full p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-subtle/70 text-xs leading-relaxed text-ink focus:outline-none focus:border-black/[0.25] dark:focus:border-white/[0.25] resize-none"
+              className="w-full p-3.5 rounded-xl border border-black/[0.08] bg-[#F8FAFC] text-xs leading-relaxed text-ink focus:outline-none focus:border-black/[0.25] resize-none"
             />
           </div>
         </div>
 
-        <div className="px-6 py-4 bg-[#FAFAF9] dark:bg-[#141414] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-2.5">
+        <div className="px-6 py-4 bg-[#FAFAF9] border-t border-black/[0.06] flex items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={handleCopy}
-            className="h-9 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle text-xs font-medium text-ink flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-9 px-3.5 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle text-xs font-medium text-ink flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             {copied ? (
               <>
@@ -193,7 +193,7 @@ export function BroadcastNoticeModal({
           <button
             type="button"
             onClick={handleOpenWhatsApp}
-            className="h-9 px-4 rounded-xl bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-9 px-4 rounded-xl bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>Open in WhatsApp</span>

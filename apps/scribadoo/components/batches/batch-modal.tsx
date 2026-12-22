@@ -123,13 +123,13 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 bg-black/45 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
     >
       <div
         ref={modalRef}
-        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-lg bg-surface rounded-2xl border border-black/[0.08] shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
       >
-        <div className="px-6 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
           <div>
             <h2 className="font-heading text-lg text-ink font-light tracking-tight">
               {isEditing ? "Edit batch" : "New batch"}
@@ -150,7 +150,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
         <form onSubmit={handleSave} className="overflow-y-auto flex flex-col">
           <div className="p-6 flex flex-col gap-5">
             {errorMessage && (
-              <div className="bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/40 px-3.5 py-2.5 rounded-xl text-xs font-medium">
+              <div className="bg-red-50 text-red-700 border border-red-200 px-3.5 py-2.5 rounded-xl text-xs font-medium">
                 {errorMessage}
               </div>
             )}
@@ -166,7 +166,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Class 10 Mathematics"
-                className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
               />
             </div>
 
@@ -180,7 +180,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Algebra & Geometry"
-                className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] dark:placeholder:text-[#71717A] focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl placeholder:text-[#A1A1AA] focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
               />
             </div>
 
@@ -196,8 +196,8 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                       onClick={() => toggleDay(day.id)}
                       className={`h-9 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
                         isSelected
-                          ? "bg-[#157046] dark:bg-[#28A76B] text-white border-transparent"
-                          : "bg-subtle/70 text-muted hover:text-ink border-black/[0.08] dark:border-white/[0.08]"
+                          ? "bg-[#111315] text-white border-transparent"
+                          : "bg-[#F8FAFC] text-muted hover:text-ink border-black/[0.08]"
                       }`}
                     >
                       {day.label}
@@ -217,7 +217,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -229,7 +229,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm px-3.5 rounded-xl focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
             </div>
@@ -251,7 +251,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   value={fee}
                   onChange={(e) => setFee(e.target.value)}
                   placeholder="1500"
-                  className="w-full h-10 bg-subtle/70 text-ink text-sm font-semibold tabular-nums pl-8 pr-4 rounded-xl focus:outline-none border border-black/[0.08] dark:border-white/[0.1] focus:border-black/[0.25] dark:focus:border-white/[0.25] transition-colors"
+                  className="w-full h-10 bg-[#F8FAFC] text-ink text-sm font-semibold tabular-nums pl-8 pr-4 rounded-xl focus:outline-none border border-black/[0.08] focus:border-black/[0.25] transition-colors"
                 />
               </div>
               <span className="text-xs text-muted">
@@ -260,7 +260,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
             </div>
           </div>
 
-          <div className="px-6 py-4 bg-[#FAFAF9] dark:bg-[#141414] border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="px-6 py-4 bg-[#FAFAF9] border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">
             {isEditing ? (
               showDeleteConfirm ? (
                 <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -275,7 +275,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                   <button
                     type="button"
                     onClick={() => setShowDeleteConfirm(false)}
-                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-3 rounded-xl border border-black/[0.08] dark:border-white/[0.12] transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-3 rounded-xl border border-black/[0.08] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -284,7 +284,7 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
                 <button
                   type="button"
                   onClick={() => setShowDeleteConfirm(true)}
-                  className="text-xs font-medium text-red-600 dark:text-red-400 hover:underline cursor-pointer"
+                  className="text-xs font-medium text-red-600 hover:underline cursor-pointer"
                 >
                   Delete batch
                 </button>
@@ -297,14 +297,14 @@ export function BatchModal({ batch, isOpen, onClose }: BatchModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-4 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-surface hover:bg-subtle transition-colors cursor-pointer"
+                className="flex-1 sm:flex-initial h-9 text-xs font-medium text-muted hover:text-ink px-4 rounded-xl border border-black/[0.08] bg-surface hover:bg-subtle transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex-1 sm:flex-initial h-9 bg-[#157046] hover:bg-[#105A37] dark:bg-[#28A76B] dark:hover:bg-[#208A58] text-white text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="flex-1 sm:flex-initial h-9 bg-[#111315] hover:bg-[#24292F] text-white text-xs font-semibold px-5 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? "Saving..." : isEditing ? "Save changes" : "Create batch"}
               </button>
